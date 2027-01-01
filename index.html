@@ -348,6 +348,14 @@ html.arabic-only .name-tr{display:none!important}
 :root[data-theme="dark"] .subtabs button.sel{box-shadow:0 1px 4px rgba(0,0,0,.35),0 0 0 1px var(--line)}
 .subpanel{display:none}
 .subpanel.active{display:block;animation:fade .2s ease}
+/* সোয়াইপে ট্যাব বদল (মালিক, 2027-01-01): পিল/ট্যাপ আগের মতোই,
+   টান দিলেও বদলাবে — নিরলসের মতো। vertical scroll কখনো আটকাবে না */
+#view-path,#surah-list-view,#view-practice,#view-tajweed{touch-action:pan-y}
+@keyframes swipeInL{from{transform:translateX(30px);opacity:.3}to{transform:none;opacity:1}}
+@keyframes swipeInR{from{transform:translateX(-30px);opacity:.3}to{transform:none;opacity:1}}
+.swipe-in-l{animation:swipeInL .26s ease}
+.swipe-in-r{animation:swipeInR .26s ease}
+@media(prefers-reduced-motion:reduce){.swipe-in-l,.swipe-in-r{animation:none}}
 .index-chips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 8px}
 .index-chips button{background:var(--card);border:1px solid var(--line);border-radius:999px;
   padding:9px 16px;font-weight:600;font-size:.92rem;min-height:44px}
@@ -603,6 +611,7 @@ button.sign:active{transform:scale(.97)}
   background:var(--teal-soft);color:var(--teal);font-weight:700;font-size:.92rem}
 .surah-row.sel .surah-medal{background:var(--teal);color:#fff}
 .surah-row-main{flex:1;min-width:0}
+.surah-row-num{display:none}
 .surah-row-main b{display:block;font-size:1rem;font-weight:700;line-height:1.35}
 .surah-row-main small{color:var(--muted);font-size:.84rem}
 .surah-row-ar{flex:none;font-size:1.4rem;line-height:1.5;color:var(--muted)}
@@ -2664,11 +2673,20 @@ html:has(#view-practice.active),body:has(#view-practice.active){background:#ffff
   /* সূরা তালিকা: ৩ কলাম গ্রিড; রিডার পুরো চওড়া */
   .surah-seg{max-width:none}
   #surah-search{max-width:none;width:100%}
-  .surah-list{display:grid;grid-template-columns:repeat(4,1fr);
+  .surah-list{display:grid;grid-template-columns:repeat(3,1fr);
     gap:0 18px;padding:6px 8px}
   .surah-row{border-top:1px solid var(--line);border-radius:12px;
     min-width:0}
-  .surah-row:nth-child(-n+4){border-top:none}
+  .surah-row:nth-child(-n+3){border-top:none}
+  /* ডেস্কটপে নাম এক লাইনে: "১. সূরা ফাতিহা", ডানে আরবি নাম,
+     নিচের লাইনে মাক্কী · আয়াত — নাম কখনো ভেঙে ৩-৪ লাইন নয়
+     (মালিক, 2027-01-01; মোবাইলে medal-সহ আগের row-ই) */
+  .surah-list .surah-medal{display:none}
+  .surah-row-num{display:inline}
+  .surah-row-main b{white-space:nowrap;overflow:hidden;
+    text-overflow:ellipsis}
+  .surah-row-main small{display:block;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis}
   .surah-row:hover{background:var(--teal-soft)}
   .mushaf{padding:26px 34px 14px;border-radius:20px}
   .ayah{padding:18px 4px 16px}
@@ -5794,7 +5812,7 @@ function renderSurahList(){
     `<div class="surah-row has-tick${s===curSurah?" sel":""}">
        <button class="surah-open" data-surah="${s.id}">
          <span class="surah-medal">${bn(s.num)}</span>
-         <span class="surah-row-main"><b>${esc(surahDisplayName(s))}</b><small>${esc(surahMeta(s))}</small></span>
+         <span class="surah-row-main"><b><span class="surah-row-num">${bn(s.num)}. </span>${esc(surahDisplayName(s))}</b><small>${esc(surahMeta(s))}</small></span>
          <span class="surah-row-ar ar" lang="ar">${esc(s.arName.replace(/^سُورَةُ\s*/,""))}</span>
        </button>
        <button class="mem-tick${memSet.has(s.num)?" on":""}" data-mem="${s.num}"
@@ -5805,7 +5823,7 @@ function renderSurahList(){
    +(curGroup==="book"?`<div class="surah-row">
         <button class="surah-open" data-baqara-open>
           <span class="surah-medal">${bn(2)}</span>
-          <span class="surah-row-main"><b>${t("baqaraTitle")}</b><small>${t("baqaraRowSub")}</small></span>
+          <span class="surah-row-main"><b><span class="surah-row-num">${bn(2)}. </span>${t("baqaraTitle")}</b><small>${t("baqaraRowSub")}</small></span>
           <span class="surah-row-ar ar" lang="ar">ٱلْبَقَرَة</span>
           <span class="surah-row-chev" aria-hidden="true">›</span>
         </button>
@@ -5966,6 +5984,80 @@ document.addEventListener("click",e=>{
   if(e.target.closest("[data-baqara-open]"))showSurahReader(true);
 });
 $("#surah-search").addEventListener("input",renderSurahList);
+/* ---------------- সোয়াইপে ট্যাব বদল ----------------
+   শুধু স্পষ্ট horizontal টান: dx>60px এবং |dx|>|dy|*1.5।
+   pointer events + touch-action:pan-y, তাই vertical scroll
+   ব্রাউজারই নিয়ে নেয় (pointercancel) — স্ক্রল আটকায় না।
+   সোয়াইপ হলে পরের click suppress, যাতে অক্ষর/সূরা/chip-এ
+   ভুল ট্যাপ না পড়ে। বিদ্যমান switch function-ই call হয়। */
+function swipeAnim(el,dir){
+  if(!el)return;
+  el.classList.remove("swipe-in-l","swipe-in-r");
+  void el.offsetWidth;
+  el.classList.add(dir<0?"swipe-in-l":"swipe-in-r");
+  setTimeout(()=>el.classList.remove("swipe-in-l","swipe-in-r"),300);
+}
+function addSwipe(el,onSwipe,ignoreSel){
+  if(!el)return;
+  let sx=null,sy=null,suppressUntil=0;
+  el.addEventListener("pointerdown",e=>{
+    if(ignoreSel&&e.target.closest(ignoreSel)){sx=null;return;}
+    sx=e.clientX;sy=e.clientY;
+  },{passive:true});
+  el.addEventListener("pointercancel",()=>{sx=null;},{passive:true});
+  el.addEventListener("pointerup",e=>{
+    if(sx==null)return;
+    const dx=e.clientX-sx,dy=e.clientY-sy;sx=null;
+    if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5){
+      if(onSwipe(dx<0?-1:1)){
+        suppressUntil=Date.now()+450;
+        e.preventDefault();
+      }
+    }
+  },{passive:false});
+  el.addEventListener("click",e=>{
+    if(Date.now()<suppressUntil){
+      e.stopPropagation();e.preventDefault();suppressUntil=0;
+    }
+  },true);
+}
+/* অক্ষর ↔ হারকাত */
+addSwipe($("#view-path"),dir=>{
+  const cur=$("[data-sub].sel");
+  const name=cur?cur.dataset.sub:"letters";
+  const next=dir<0?"charts":"letters";
+  if(next===name)return false;
+  switchSub(next);
+  curChapter=next==="letters"?0:1;
+  visited.add(curChapter);updateJourney();
+  swipeAnim($('[data-panel="'+next+'"]'),dir);
+  return true;
+},"input,textarea,select");
+/* সূরা: ছোট ↔ গুরুত্বপূর্ণ ↔ সব (শুধু তালিকায়, রিডারে নয়) */
+addSwipe($("#surah-list-view"),dir=>{
+  const order=["book","imp","all"];
+  const i=order.indexOf(curGroup)+(-dir);
+  if(i<0||i>=order.length)return false;
+  curGroup=order[i];renderSurahList();
+  swipeAnim($("#surah-list"),dir);
+  return true;
+},"input,textarea,select");
+/* প্র্যাকটিস: শব্দ ↔ কুইজ — কুইজের উত্তর-কার্ডের উপর সোয়াইপ নয় */
+addSwipe($("#view-practice"),dir=>{
+  const quiz=!$("#pr-quiz").hidden;
+  if(dir<0&&!quiz){$("#pr-tab-quiz").click();swipeAnim($("#pr-quiz"),dir);return true;}
+  if(dir>0&&quiz){$("#pr-tab-learn").click();swipeAnim($("#pr-learn"),dir);return true;}
+  return false;
+},"input,textarea,select,#pr-quiz-card");
+/* তাজবীদ: বিষয় ফিল্টার পরের/আগেরটায় */
+addSwipe($("#view-tajweed"),dir=>{
+  const btns=$$("#rule-cats button");
+  const i=btns.findIndex(b=>b.classList.contains("sel"))+(-dir);
+  if(i<0||i>=btns.length)return false;
+  btns[i].click();
+  swipeAnim($("#rule-list"),dir);
+  return true;
+},"input,textarea,select,summary");
 $("#surah-list").addEventListener("click",e=>{
   const b=e.target.closest("[data-surah]");if(!b)return;
   openSurahById(b.dataset.surah);
