@@ -2627,7 +2627,10 @@ html:has(#view-practice.active),body:has(#view-practice.active){background:#ffff
      তুলে ডেস্কটপ গ্রিড দেওয়া হলো। মোবাইল (<1024) অপরিবর্তিত। */
   .view{padding-top:30px}
   #view-dua,#view-kursi,#view-kalima,#view-salat,#view-names{padding-top:22px}
-  .app-head{max-width:none;margin-bottom:18px}
+  /* সাইডবারেই লোগো+সালাম+সেটিংস আছে — পেজের উপরে ডুপ্লিকেট
+     হেডার/গিয়ার ডেস্কটপে নয় (মালিক, 2027-01-01) */
+  .app-head,#view-home .head{display:none}
+  .app-head-gear,.gear-btn{display:none!important}
   .first-tip{max-width:none}
   .page-head h2{font-size:1.45rem}
   .sec-title{font-size:1.3rem}
