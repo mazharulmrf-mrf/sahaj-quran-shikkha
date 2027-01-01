@@ -2602,7 +2602,13 @@ html:has(#view-practice.active),body:has(#view-practice.active){background:#ffff
     background:var(--teal-soft);color:var(--teal);display:grid;
     place-items:center;font-family:"Noto Naskh Arabic",serif;
     font-size:1.3rem;line-height:1}
-  .desk-card .dc-ico svg{width:23px;height:23px}
+  .desk-card .dc-ico svg{width:40px;height:40px}
+  .desk-card .dc-ico{background:transparent}
+  .desk-card .dc-seal svg{width:46px;height:46px}
+  .desk-step .ds-ico{position:absolute;top:12px;right:14px;
+    width:38px;height:38px;display:grid;place-items:center;color:var(--teal)}
+  .desk-step .ds-ico svg{width:38px;height:38px}
+  .desk-step .ds-ico-line svg{width:26px;height:26px}
   .desk-card b{display:block;font-size:1.02rem;line-height:1.4;color:var(--ink)}
   .desk-card small{display:block;color:var(--muted);font-size:.86rem;
     line-height:1.5}
@@ -2655,13 +2661,13 @@ html:has(#view-practice.active),body:has(#view-practice.active){background:#ffff
   #rule-list .extra-head,#rule-list .rule-empty{grid-column:1/-1}
 
   /* সূরা তালিকা: ৩ কলাম গ্রিড; রিডার পুরো চওড়া */
-  .surah-seg{max-width:640px}
-  #surah-search{max-width:640px}
-  .surah-list{display:grid;grid-template-columns:repeat(3,1fr);
+  .surah-seg{max-width:none}
+  #surah-search{max-width:none;width:100%}
+  .surah-list{display:grid;grid-template-columns:repeat(4,1fr);
     gap:0 18px;padding:6px 8px}
   .surah-row{border-top:1px solid var(--line);border-radius:12px;
     min-width:0}
-  .surah-row:nth-child(-n+3){border-top:none}
+  .surah-row:nth-child(-n+4){border-top:none}
   .surah-row:hover{background:var(--teal-soft)}
   .mushaf{padding:26px 34px 14px;border-radius:20px}
   .ayah{padding:18px 4px 16px}
@@ -2681,8 +2687,9 @@ html:has(#view-practice.active),body:has(#view-practice.active){background:#ffff
 
   /* প্র্যাকটিস: শব্দ ৬ কলামে, কুইজ মাঝখানে চওড়া */
   #view-practice .pr-grid{grid-template-columns:repeat(6,1fr);gap:12px}
-  #view-practice .pr-modes{max-width:640px}
-  #view-practice .pr-quiz-card{max-width:860px;margin:16px auto 0;
+  #view-practice .pr-modes{max-width:none}
+  #view-practice .pr-toolbar{flex-wrap:wrap}
+  #view-practice .pr-quiz-card{max-width:none;margin:16px 0 0;
     padding:30px 34px}
   #view-practice .pr-opts{grid-template-columns:repeat(4,1fr)}
   #view-practice .pr-source{max-width:900px}
@@ -2756,20 +2763,20 @@ html:has(#view-practice.active),body:has(#view-practice.active){background:#ffff
     <section class="desk-home desk-only" aria-label="শেখার পথ ও আরও পড়ুন">
       <h2 class="desk-sec-head" data-i18n="deskPath">শেখার পথ</h2>
       <div class="desk-path">
-        <button class="desk-step now" data-go="path:letters:0"><span class="ds-no">১</span><b>অক্ষর</b><small>২৯টি অক্ষর, মাখরাজসহ</small><span class="ds-now">এখন এখানে</span></button>
-        <button class="desk-step" data-go="path:charts:1"><span class="ds-no">২</span><b>হারকাত</b><small>যবর · যের · পেশ · তানবীন</small></button>
-        <button class="desk-step" data-go="tajweed::2"><span class="ds-no">৩</span><b>তাজবীদ</b><small>৪৬টি নিয়ম, উদাহরণসহ</small></button>
-        <button class="desk-step" data-go="practice::"><span class="ds-no">৪</span><b>প্র্যাকটিস</b><small>৭২টি শব্দ · শুনে মেলান</small></button>
-        <button class="desk-step" data-go="surah::3"><span class="ds-no">৫</span><b>সূরা</b><small>১১৪ সূরা, অর্থ ও তিলাওয়াত</small></button>
+        <button class="desk-step now" data-go="path:letters:0"><span class="ds-no">১</span><span class="ds-ico" data-tile-icon="akkhor" aria-hidden="true"></span><b>অক্ষর</b><small>২৯টি অক্ষর, মাখরাজসহ</small><span class="ds-now">এখন এখানে</span></button>
+        <button class="desk-step" data-go="path:charts:1"><span class="ds-no">২</span><span class="ds-ico" data-tile-icon="harakat" aria-hidden="true"></span><b>হারকাত</b><small>যবর · যের · পেশ · তানবীন</small></button>
+        <button class="desk-step" data-go="tajweed::2"><span class="ds-no">৩</span><span class="ds-ico" data-tile-icon="tajweed" aria-hidden="true"></span><b>তাজবীদ</b><small>৪৬টি নিয়ম, উদাহরণসহ</small></button>
+        <button class="desk-step" data-go="practice::"><span class="ds-no">৪</span><span class="ds-ico ds-ico-line" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="13" height="13" rx="2.5"/><path d="M8 7V5.5A2.5 2.5 0 0 1 10.5 3H18a2.5 2.5 0 0 1 2.5 2.5V13a2.5 2.5 0 0 1-2.5 2.5H16"/><path d="m6.8 13.6 2 2 3.6-3.8"/></svg></span><b>প্র্যাকটিস</b><small>৭২টি শব্দ · শুনে মেলান</small></button>
+        <button class="desk-step" data-go="surah::3"><span class="ds-no">৫</span><span class="ds-ico" data-tile-icon="surah" aria-hidden="true"></span><b>সূরা</b><small>১১৪ সূরা, অর্থ ও তিলাওয়াত</small></button>
       </div>
       <h2 class="desk-sec-head" data-i18n="deskMore">আরও পড়ুন</h2>
       <div class="desk-more">
-        <button class="desk-card" data-go="salat::"><span class="dc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5v3"/><path d="M5 21v-5.5a7 7 0 0 1 14 0V21"/><path d="M3 21h18"/><path d="M10 21v-3a2 2 0 0 1 4 0v3"/></svg></span><span><b>নামাজ</b><small>তাকবীর থেকে সালাম, ধাপে ধাপে</small></span></button>
-        <button class="desk-card" data-go="dua::"><span class="dc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21c-3-.7-5.4-3.2-6.1-6.2L4 11c-.2-1.2 1.3-1.8 2-.8l1.4 2V5.8c0-1.2 1.8-1.3 2-.1l.5 3.8c.3-1.4 2-1.3 2.1.2l.2 5.3"/><path d="M13 21c3-.7 5.4-3.2 6.1-6.2L20 11c.2-1.2-1.3-1.8-2-.8l-1.4 2V5.8c0-1.2-1.8-1.3-2-.1l-.5 3.8c-.3-1.4-2-1.3-2.1.2l-.2 5.3"/><path d="M5.6 21h5.4M13 21h5.4"/></svg></span><span><b>দুআ</b><small>হেফাজত ও রোজকার দুআ</small></span></button>
-        <button class="desk-card" data-go="kalima::"><span class="dc-ico ar" aria-hidden="true">لا</span><span><b>কালিমা</b><small>৬টি কালিমা, অর্থসহ মুখস্থ</small></span></button>
-        <button class="desk-card" data-go="kursi::"><span class="dc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.4V11c0 4.9-3 8.3-7 10-4-1.7-7-5.1-7-10V5.4z"/></svg></span><span><b>আয়াতুল কুরসী</b><small>সকাল-সন্ধ্যার দুআসহ</small></span></button>
-        <button class="desk-card" data-go="names::"><span class="dc-ico ar" aria-hidden="true">الله</span><span><b>আল্লাহর ৯৯ নাম</b><small>উচ্চারণ ও অর্থসহ</small></span></button>
-        <button class="desk-card" data-go="path:charts:1"><span class="dc-ico ar" aria-hidden="true">بَ</span><span><b>হারকাত ও তানবীন</b><small>সব অক্ষরে হারকাত দেখুন</small></span></button>
+        <button class="desk-card" data-go="salat::"><span class="dc-ico" data-tile-icon="namaz" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5v3"/><path d="M5 21v-5.5a7 7 0 0 1 14 0V21"/><path d="M3 21h18"/><path d="M10 21v-3a2 2 0 0 1 4 0v3"/></svg></span><span><b>নামাজ</b><small>তাকবীর থেকে সালাম, ধাপে ধাপে</small></span></button>
+        <button class="desk-card" data-go="dua::"><span class="dc-ico" data-tile-icon="dua" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21c-3-.7-5.4-3.2-6.1-6.2L4 11c-.2-1.2 1.3-1.8 2-.8l1.4 2V5.8c0-1.2 1.8-1.3 2-.1l.5 3.8c.3-1.4 2-1.3 2.1.2l.2 5.3"/><path d="M13 21c3-.7 5.4-3.2 6.1-6.2L20 11c.2-1.2-1.3-1.8-2-.8l-1.4 2V5.8c0-1.2-1.8-1.3-2-.1l-.5 3.8c-.3-1.4-2-1.3-2.1.2l-.2 5.3"/><path d="M5.6 21h5.4M13 21h5.4"/></svg></span><span><b>দুআ</b><small>হেফাজত ও রোজকার দুআ</small></span></button>
+        <button class="desk-card" data-go="kalima::"><span class="dc-ico ar" data-tile-icon="kalima" aria-hidden="true">لا</span><span><b>কালিমা</b><small>৬টি কালিমা, অর্থসহ মুখস্থ</small></span></button>
+        <button class="desk-card" data-go="kursi::"><span class="dc-ico" data-tile-icon="kursi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.4V11c0 4.9-3 8.3-7 10-4-1.7-7-5.1-7-10V5.4z"/></svg></span><span><b>আয়াতুল কুরসী</b><small>সকাল-সন্ধ্যার দুআসহ</small></span></button>
+        <button class="desk-card" data-go="names::"><span class="dc-ico dc-seal" data-seal-icon="1" aria-hidden="true">الله</span><span><b>আল্লাহর ৯৯ নাম</b><small>উচ্চারণ ও অর্থসহ</small></span></button>
+        <button class="desk-card" data-go="path:charts:1"><span class="dc-ico ar" data-tile-icon="harakat" aria-hidden="true">بَ</span><span><b>হারকাত ও তানবীন</b><small>সব অক্ষরে হারকাত দেখুন</small></span></button>
       </div>
     </section>
 
@@ -6172,6 +6179,13 @@ function renderHome(){
        <span class="quick-ico" aria-hidden="true">${newIcons?TILE_ICONS_NEW[q[6]]:q[0]}</span>
        <b>${LANG==="en"?q[3]:q[1]}</b>
      </button>`).join("");
+  /* ডেস্কটপ হোমের আইকন মোবাইলের টাইলের হুবহু একই (মালিক,
+     2027-01-01) — একই TILE_ICONS_NEW / পুরনো আইকন সেটিংস মেনে */
+  $$("[data-tile-icon]").forEach(el=>{
+    const q=QUICK_TILES.find(x=>x[6]===el.dataset.tileIcon);
+    if(q)el.innerHTML=newIcons?TILE_ICONS_NEW[q[6]]:q[0];});
+  const seal=$(".big-card .chip.seal");
+  $$("[data-seal-icon]").forEach(el=>{if(seal)el.innerHTML=seal.innerHTML;});
   updateJourney();
   renderReadingHome();
   renderMemHome();
