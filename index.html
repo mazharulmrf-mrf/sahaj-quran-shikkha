@@ -2513,6 +2513,112 @@ html:has(#view-practice.active),body:has(#view-practice.active){background:#ffff
 #view-path .first-tip{max-width:560px;margin-inline:auto}
 #view-practice .first-tip{margin:12px 0 0}
 @media (prefers-reduced-motion:reduce){.first-tip button:active{transform:none}}
+
+/* ================================================================
+   ডেস্কটপ লেআউট (≥1024px) — ডিজাইন ১ সাইডবার (মালিকের পছন্দ,
+   2027-01-01)। মোবাইল/ট্যাবলেটে কিছুই বদলায় না: নিচের সব নিয়ম
+   শুধু বড় স্ক্রিনে। বটম ন্যাভটাই বামে সাইডবার হয়ে যায় (শুধু
+   মূল ৫ ট্যাব + সেটিংস), কনটেন্ট চওড়া হয়, হোমের টাইল গ্রিডের
+   বদলে শেখার পথ + "আরও পড়ুন" আসে — যাতে সাইডবারের জিনিস
+   আবার নিচে ডুপ্লিকেট না হয়। */
+.desk-only{display:none!important}
+@media(min-width:1024px){
+  body{padding-left:248px;padding-bottom:40px}
+  body.has-player{padding-bottom:116px}
+  body:has(#view-home.active){padding-bottom:40px}
+  .wrap{max-width:1180px;padding:0 40px}
+  /* বটম ন্যাভ → বাম সাইডবার */
+  .bottom-nav{right:auto;top:0;width:248px;border-top:0;
+    border-right:1px solid var(--line);padding:24px 16px 18px}
+  .bottom-nav .inner{max-width:none;height:100%;display:flex;
+    flex-direction:column;gap:4px;padding:0}
+  .bottom-nav .desk-brand{display:flex!important;align-items:center;
+    gap:11px;padding:2px 10px 20px}
+  .desk-brand .db-logo{flex:none;width:42px;height:42px;border-radius:11px;
+    background:#016652;color:#ffffff;display:grid;place-items:center;
+    font-family:"Noto Naskh Arabic",serif;font-size:1.35rem;line-height:1}
+  .desk-brand .db-name{font-weight:700;font-size:1.02rem;line-height:1.35;
+    color:var(--ink)}
+  .desk-brand .db-salam{display:block;font-family:"Noto Naskh Arabic",serif;
+    font-size:.85rem;font-weight:600;color:var(--muted);line-height:1.3}
+  .nav-btn,.desk-settings{flex-direction:row;justify-content:flex-start;
+    align-items:center;gap:12px;padding:11px 14px;min-height:48px;
+    font-size:.98rem;font-weight:500;color:var(--muted);
+    border-radius:12px;text-align:left;width:100%}
+  .nav-btn svg,.desk-settings svg{width:22px;height:22px;flex:none}
+  .nav-btn:hover,.desk-settings:hover{background:var(--card2);color:var(--ink)}
+  .nav-btn.sel{background:var(--teal-soft);color:var(--teal);font-weight:700}
+  .bottom-nav .desk-settings{display:flex!important;margin-top:auto}
+  /* ভাসমান বারগুলো সাইডবারের ডানে থাকবে */
+  .mini-player{left:calc(248px + 24px);right:24px;bottom:20px;max-width:720px}
+  .word-panel{left:calc(248px + 24px);right:24px;bottom:20px}
+  body.has-player .word-panel{bottom:96px}
+  .toast{left:calc(50% + 124px);bottom:24px}
+  body.has-player .toast{bottom:100px}
+  .settings-sheet{left:248px}
+  /* হোম: টাইল গ্রিড বাদ, ডেস্কটপ সেকশন আসে */
+  #view-home{--hgap:18px;padding-top:34px}
+  #view-home .tiles-sec{display:none}
+  #view-home .desk-home{display:block!important}
+  #view-home .hero{padding:26px 30px 24px;border-radius:24px}
+  #view-home .hero h2{font-size:1.7rem}
+  #view-home .hero p{font-size:1rem}
+  #view-home .hero .quran{width:170px;right:26px}
+  #view-home .search{height:50px}
+  #view-home .filter-btn{width:50px}
+  #view-home .bottom-cards{flex-direction:row;align-items:stretch}
+  /* ৯৯ নাম "আরও পড়ুন"-এ আছে, নিচের বড় কার্ডটা ডেস্কটপে বাদ —
+     একই জিনিস দুই জায়গায় নয় */
+  #view-home .big-card{display:none}
+  #view-home .pair{flex:1}
+  .desk-sec-head{font-size:1.12rem;font-weight:700;color:var(--h-ink,#0c3a26);
+    margin:4px 2px 12px;line-height:1.4}
+  :root[data-theme="dark"] .desk-sec-head{color:#e8f0ea}
+  .desk-path{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;
+    margin-bottom:22px}
+  .desk-step{position:relative;background:var(--card);
+    border:1px solid var(--line);border-radius:16px;padding:16px 14px 14px;
+    text-align:left;min-height:0;transition:border-color .2s,transform .16s}
+  .desk-step:hover{border-color:color-mix(in srgb,var(--teal) 45%,var(--line))}
+  .desk-step:active{transform:scale(.98)}
+  .desk-step .ds-no{display:grid;place-items:center;width:30px;height:30px;
+    border-radius:50%;background:var(--teal-soft);color:var(--teal);
+    font-weight:800;font-size:.92rem;margin-bottom:9px}
+  .desk-step.now{border-color:var(--teal);background:var(--teal-soft)}
+  .desk-step.now .ds-no{background:#016652;color:#ffffff}
+  .desk-step b{display:block;font-size:1rem;line-height:1.4;color:var(--ink)}
+  .desk-step small{display:block;color:var(--muted);font-size:.84rem;
+    line-height:1.5;margin-top:2px}
+  .desk-step .ds-now{display:inline-block;margin-top:8px;background:#f1c559;
+    color:#013d2e;font-size:.76rem;font-weight:700;line-height:1.5;
+    padding:1px 10px;border-radius:999px}
+  .desk-more{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .desk-card{display:flex;align-items:center;gap:13px;background:var(--card);
+    border:1px solid var(--line);border-radius:16px;padding:16px 18px;
+    text-align:left;min-height:0;transition:border-color .2s,transform .16s}
+  .desk-card:hover{border-color:color-mix(in srgb,var(--teal) 45%,var(--line))}
+  .desk-card:active{transform:scale(.98)}
+  .desk-card .dc-ico{flex:none;width:46px;height:46px;border-radius:13px;
+    background:var(--teal-soft);color:var(--teal);display:grid;
+    place-items:center;font-family:"Noto Naskh Arabic",serif;
+    font-size:1.3rem;line-height:1}
+  .desk-card .dc-ico svg{width:23px;height:23px}
+  .desk-card b{display:block;font-size:1.02rem;line-height:1.4;color:var(--ink)}
+  .desk-card small{display:block;color:var(--muted);font-size:.86rem;
+    line-height:1.5}
+  /* ভেতরের পেজগুলোও চওড়া জায়গা পাবে, পড়ার লাইন বেশি লম্বা নয় */
+  .focus-wrap{max-width:760px}
+  #view-path .subtabs{max-width:760px}
+  #view-path .app-head,#view-tajweed .app-head{max-width:none}
+  #view-path .first-tip{max-width:760px}
+  [data-panel="charts"] .chart-grid,[data-panel="charts"] .hk-card,
+  [data-panel="charts"] .harakat-tip{max-width:760px}
+  .next-step{max-width:760px}
+  .dua-card,.phrase-card{max-width:860px;margin-inline:auto}
+  #kalimas .dua-card,#daily-duas .dua-card,#kursi-hashr .dua-card{max-width:860px}
+}
+@media(prefers-reduced-motion:reduce){
+  .desk-step,.desk-card{transition:none}}
 </style>
 </head>
 <body>
@@ -2566,6 +2672,28 @@ html:has(#view-practice.active),body:has(#view-practice.active){background:#ffff
     <section class="tiles-sec">
       <div class="sec-head"><h2 data-i18n="quickGo">শেখার ধাপ</h2></div>
       <div class="tiles quick-grid" id="quick-grid"></div>
+    </section>
+
+    <!-- ডেস্কটপ হোম (≥1024px): টাইল গ্রিডের বদলে শেখার পথ +
+         সাইডবারে নেই এমন সেকশনগুলো — ডুপ্লিকেট নয় -->
+    <section class="desk-home desk-only" aria-label="শেখার পথ ও আরও পড়ুন">
+      <h2 class="desk-sec-head" data-i18n="deskPath">শেখার পথ</h2>
+      <div class="desk-path">
+        <button class="desk-step now" data-go="path:letters:0"><span class="ds-no">১</span><b>অক্ষর</b><small>২৯টি অক্ষর, মাখরাজসহ</small><span class="ds-now">এখন এখানে</span></button>
+        <button class="desk-step" data-go="path:charts:1"><span class="ds-no">২</span><b>হারকাত</b><small>যবর · যের · পেশ · তানবীন</small></button>
+        <button class="desk-step" data-go="tajweed::2"><span class="ds-no">৩</span><b>তাজবীদ</b><small>৪৬টি নিয়ম, উদাহরণসহ</small></button>
+        <button class="desk-step" data-go="practice::"><span class="ds-no">৪</span><b>প্র্যাকটিস</b><small>৭২টি শব্দ · শুনে মেলান</small></button>
+        <button class="desk-step" data-go="surah::3"><span class="ds-no">৫</span><b>সূরা</b><small>১১৪ সূরা, অর্থ ও তিলাওয়াত</small></button>
+      </div>
+      <h2 class="desk-sec-head" data-i18n="deskMore">আরও পড়ুন</h2>
+      <div class="desk-more">
+        <button class="desk-card" data-go="salat::"><span class="dc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5v3"/><path d="M5 21v-5.5a7 7 0 0 1 14 0V21"/><path d="M3 21h18"/><path d="M10 21v-3a2 2 0 0 1 4 0v3"/></svg></span><span><b>নামাজ</b><small>তাকবীর থেকে সালাম, ধাপে ধাপে</small></span></button>
+        <button class="desk-card" data-go="dua::"><span class="dc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21c-3-.7-5.4-3.2-6.1-6.2L4 11c-.2-1.2 1.3-1.8 2-.8l1.4 2V5.8c0-1.2 1.8-1.3 2-.1l.5 3.8c.3-1.4 2-1.3 2.1.2l.2 5.3"/><path d="M13 21c3-.7 5.4-3.2 6.1-6.2L20 11c.2-1.2-1.3-1.8-2-.8l-1.4 2V5.8c0-1.2-1.8-1.3-2-.1l-.5 3.8c-.3-1.4-2-1.3-2.1.2l-.2 5.3"/><path d="M5.6 21h5.4M13 21h5.4"/></svg></span><span><b>দুআ</b><small>হেফাজত ও রোজকার দুআ</small></span></button>
+        <button class="desk-card" data-go="kalima::"><span class="dc-ico ar" aria-hidden="true">لا</span><span><b>কালিমা</b><small>৬টি কালিমা, অর্থসহ মুখস্থ</small></span></button>
+        <button class="desk-card" data-go="kursi::"><span class="dc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.4V11c0 4.9-3 8.3-7 10-4-1.7-7-5.1-7-10V5.4z"/></svg></span><span><b>আয়াতুল কুরসী</b><small>সকাল-সন্ধ্যার দুআসহ</small></span></button>
+        <button class="desk-card" data-go="names::"><span class="dc-ico ar" aria-hidden="true">الله</span><span><b>আল্লাহর ৯৯ নাম</b><small>উচ্চারণ ও অর্থসহ</small></span></button>
+        <button class="desk-card" data-go="path:charts:1"><span class="dc-ico ar" aria-hidden="true">بَ</span><span><b>হারকাত ও তানবীন</b><small>সব অক্ষরে হারকাত দেখুন</small></span></button>
+      </div>
     </section>
 
     <div class="bottom-cards">
@@ -2946,11 +3074,16 @@ html:has(#view-practice.active),body:has(#view-practice.active){background:#ffff
 
 <nav class="bottom-nav" aria-label="প্রধান মেনু">
   <div class="inner">
+    <div class="desk-brand desk-only" aria-hidden="true">
+      <span class="db-logo ar">ق</span>
+      <span><span class="db-salam" lang="ar" dir="rtl">ٱلسَّلَامُ عَلَيْكُمْ</span><span class="db-name">সহজ কুরআন শিক্ষা</span></span>
+    </div>
     <button class="nav-btn sel" data-view="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span data-i18n="navHome">হোম</span></button>
     <button class="nav-btn" data-view="path"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span data-i18n="navLetters">অক্ষর</span></button>
     <button class="nav-btn" data-view="tajweed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H16v18H5.5A1.5 1.5 0 0 1 4 19.5z"/><path d="M7 3v18"/><circle cx="11.5" cy="10" r="2.7"/><path d="M12.8 8.2a2.2 2.2 0 1 0 1.2 3.4 2.7 2.7 0 0 1-1.2-3.4z" fill="currentColor" stroke="none"/><path d="M19 8.8a4.6 4.6 0 0 1 0 6.4M21.2 6.4a8.2 8.2 0 0 1 0 11.2"/></svg><span data-i18n="navTajweed">তাজবীদ</span></button>
     <button class="nav-btn" data-view="practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="13" height="13" rx="2.5"/><path d="M8 7V5.5A2.5 2.5 0 0 1 10.5 3H18a2.5 2.5 0 0 1 2.5 2.5V13a2.5 2.5 0 0 1-2.5 2.5H16"/><path d="m6.8 13.6 2 2 3.6-3.8"/></svg><span data-i18n="navPractice">প্র্যাকটিস</span></button>
     <button class="nav-btn" data-view="surah"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18"/><path d="M12 6c-2-1.6-5-2-8-2v14c3 0 6 .4 8 2 2-1.6 5-2 8-2V4c-3 0-6 .4-8 2z"/></svg><span data-i18n="navSurah">সূরা</span></button>
+    <button class="desk-settings desk-only" data-go="settings::"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span data-i18n="view_settings">সেটিংস</span></button>
   </div>
 </nav>
 
@@ -2981,7 +3114,7 @@ chipNamazDua:"নামাজের দুআ",chipDailyDua:"রোজকার 
 namazDuaTitle:"নামাজের প্রয়োজনীয় দুআ",dailyDuaTitle:"রোজকার দুআ",
 protectionTitle:"হেফাজতের দুআ — ৩ কুল ও আশ্রয়ের দুআ",
 kursiTitle:"আয়াতুল কুরসী ও সকাল-সন্ধ্যার দুআ",kalimaTitle:"কালিমা",
-backHome:"হোমে ফিরুন ✓",
+backHome:"হোমে ফিরুন ✓",deskPath:"শেখার পথ",deskMore:"আরও পড়ুন",
 view_home:"সহজ কুরআন শিক্ষা",salam:"ٱلسَّلَامُ عَلَيْكُمْ",heroTag:"ধাপে ধাপে, সহজে কুরআন শিখুন",view_path:"অক্ষর",view_surah:"সূরা পড়া",view_tajweed:"তাজবীদ",view_practice:"শব্দ প্র্যাকটিস",
 view_namaz:"নামাজ ও দুআ",view_settings:"সেটিংস",view_dua:"দুআ",view_kursi:"আয়াতুল কুরসী",view_kalima:"কালিমা",view_salat:"সালাত",view_names:"আল্লাহর ৯৯ নাম",namesSub:"উচ্চারণ ও অর্থসহ",
 start:"শুরু করুন",continueBtn:"চালিয়ে যান",again:"আবার শুরু করুন",step:"ধাপ",
@@ -3064,7 +3197,7 @@ chipNamazDua:"Prayer duas",chipDailyDua:"Daily duas",chipKursi:"Ayat al-Kursi",c
 namazDuaTitle:"Essential prayer duas",dailyDuaTitle:"Daily duas",
 protectionTitle:"Protection duas — the three Quls & refuge duas",
 kursiTitle:"Ayat al-Kursi & morning/evening duas",kalimaTitle:"Kalima",
-backHome:"Back to home ✓",
+backHome:"Back to home ✓",deskPath:"Learning path",deskMore:"More to read",
 view_home:"Sahaj Quran Shikkha",salam:"ٱلسَّلَامُ عَلَيْكُمْ",heroTag:"Learn the Quran step by step, easily",view_path:"Letters",view_surah:"Reading surahs",view_tajweed:"Tajweed",view_practice:"Word practice",
 view_namaz:"Prayer & duas",view_settings:"Settings",view_dua:"Duas",view_kursi:"Ayat al-Kursi",view_kalima:"Kalima",view_salat:"Salah",view_names:"99 Names of Allah",namesSub:"Pronunciation & meanings",
 start:"Start",continueBtn:"Continue",again:"Start again",step:"Step",
