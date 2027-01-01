@@ -2651,8 +2651,10 @@ html:has(#view-practice.active),body:has(#view-practice.active){background:#ffff
   .letters-left{position:sticky;top:24px}
   .focus-wrap .letter-grid{grid-template-columns:repeat(6,1fr);
     gap:10px;margin-top:10px}
-  .focus-wrap .letter-practice{width:auto;max-width:none;
-    margin:22px 0 0;margin-left:0;transform:none}
+  /* প্র্যাকটিস দুই কলামেরই নিচে পুরো চওড়া (মালিক, 2027-01-01) */
+  .focus-wrap .letter-practice{grid-column:1/-1;width:auto;
+    max-width:none;margin:26px 0 0;margin-left:0;transform:none}
+  .focus-wrap .lp-card{padding:22px 26px 18px}
   .focus-wrap .next-step{grid-column:1/-1}
   .lp-opts{grid-template-columns:repeat(4,1fr)}
   /* হারকাত: চার্ট ৩ কলামে, সব-অক্ষর গ্রিড ৮ কলামে */
@@ -2861,6 +2863,7 @@ html:has(#view-practice.active),body:has(#view-practice.active){background:#ffff
             data-label="সব অক্ষরের নাম"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></svg>সব শুনুন</button>
         </div>
         <div class="letter-grid" id="letter-grid" aria-label="সব অক্ষর"></div>
+      </div>
         <section class="letter-practice" aria-labelledby="lp-title">
           <div class="lp-head">
             <h3 id="lp-title">প্র্যাকটিস</h3>
@@ -2878,7 +2881,6 @@ html:has(#view-practice.active),body:has(#view-practice.active){background:#ffff
             </div>
           </div>
         </section>
-      </div>
         <div class="next-step">
           <button data-go="path:charts:1" data-i18n-html="nextCharts">পরের ধাপ: হারকাত →</button>
         </div>
