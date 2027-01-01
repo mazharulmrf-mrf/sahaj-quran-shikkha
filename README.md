@@ -4,6 +4,8 @@
 
 🌐 **ওয়েবসাইট:** [sahaj-quran-shikkha.vercel.app](https://sahaj-quran-shikkha.vercel.app)
 
+📱 **অ্যান্ড্রয়েড অ্যাপ (১.০ বেটা):** [APK ডাউনলোড](https://github.com/mazharulmrf-mrf/sahaj-quran-shikkha/releases/download/v1.0-beta/SahajQuranShikkha-1.0-beta.apk)
+
 ![কভার](images/00-cover.svg)
 
 ## কোন সিকোয়েন্সে শিখবেন

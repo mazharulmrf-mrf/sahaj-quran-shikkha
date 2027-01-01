@@ -77,24 +77,24 @@
   --k-done:#0a5a40; --k-todo:#a7b8ac;
 }
 :root[data-theme="dark"]{--bg:#101613;--card:#1a211d;--card2:#232c27;--ink:#e8edea;--muted:#b6c3bb;
-  --teal:#35b489;--teal-deep:#0e7a57;--teal2:#35b489;--teal-soft:#1d2f27;
-  --gold:#7fc9a8;--gold-bright:#3a4a41;--gold-soft:#232c27;
-  --accent-line:#2c3831;--hero-a:#0a4a36;--hero-b:#0f6b4c;
+  --teal:#57a68b;--teal-deep:#2a7a5f;--teal2:#57a68b;--teal-soft:#1d2f27;
+  --gold:#8ab5a0;--gold-bright:#3a4a41;--gold-soft:#232c27;
+  --accent-line:#2c3831;--hero-a:#0d4536;--hero-b:#175c44;
   --cta-bg:#ffffff;--cta-ink:#0b6e4f;
   --madd:#f0a35e;--madd-soft:#3a2817;--line:#2a332e;--shadow:0 1px 2px rgba(0,0,0,.25);
   --shadow-lg:0 2px 8px rgba(0,0,0,.3);
-  --madd1:#5fd68f;--madd2:#6cb8ff;--madd3:#f59e5c;--madd4:#d8a7ff;--tj-trig:#ff8a7a;--tj-src:#5eead4;--tj-qal:#ffb020;
-  --tj-heavy:#f0a35e;--tj-thin:#a5b4fc;--tj-waqf:#e0a458;--tj-now-bg:#14532d;--k-done:#3ecf97;--k-todo:#55665b}
+  --madd1:#6fc795;--madd2:#6cb8ff;--madd3:#f59e5c;--madd4:#d8a7ff;--tj-trig:#ff8a7a;--tj-src:#5eead4;--tj-qal:#ffb020;
+  --tj-heavy:#f0a35e;--tj-thin:#a5b4fc;--tj-waqf:#e0a458;--tj-now-bg:#14532d;--k-done:#5fb894;--k-todo:#55665b}
 @media (prefers-color-scheme:dark){
   :root:not([data-theme]){--bg:#101613;--card:#1a211d;--card2:#232c27;--ink:#e8edea;--muted:#b6c3bb;
-  --teal:#35b489;--teal-deep:#0e7a57;--teal2:#35b489;--teal-soft:#1d2f27;
-  --gold:#7fc9a8;--gold-bright:#3a4a41;--gold-soft:#232c27;
-  --accent-line:#2c3831;--hero-a:#0a4a36;--hero-b:#0f6b4c;
+  --teal:#57a68b;--teal-deep:#2a7a5f;--teal2:#57a68b;--teal-soft:#1d2f27;
+  --gold:#8ab5a0;--gold-bright:#3a4a41;--gold-soft:#232c27;
+  --accent-line:#2c3831;--hero-a:#0d4536;--hero-b:#175c44;
   --cta-bg:#ffffff;--cta-ink:#0b6e4f;
   --madd:#f0a35e;--madd-soft:#3a2817;--line:#2a332e;--shadow:0 1px 2px rgba(0,0,0,.25);
   --shadow-lg:0 2px 8px rgba(0,0,0,.3);
-  --madd1:#5fd68f;--madd2:#6cb8ff;--madd3:#f59e5c;--madd4:#d8a7ff;--tj-trig:#ff8a7a;--tj-src:#5eead4;--tj-qal:#ffb020;
-  --tj-heavy:#f0a35e;--tj-thin:#a5b4fc;--tj-waqf:#e0a458;--tj-now-bg:#14532d;--k-done:#3ecf97;--k-todo:#55665b}
+  --madd1:#6fc795;--madd2:#6cb8ff;--madd3:#f59e5c;--madd4:#d8a7ff;--tj-trig:#ff8a7a;--tj-src:#5eead4;--tj-qal:#ffb020;
+  --tj-heavy:#f0a35e;--tj-thin:#a5b4fc;--tj-waqf:#e0a458;--tj-now-bg:#14532d;--k-done:#5fb894;--k-todo:#55665b}
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -1148,8 +1148,8 @@ body.has-player{padding-bottom:calc(142px + max(env(safe-area-inset-bottom,0px),
 body.has-player .word-panel{bottom:calc(132px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 
 
-/* dark theme contrast: white on the bright dark-mode teal (#35b489)
-   is only ~2.6:1, so every solid-teal fill takes dark text instead.
+/* dark theme contrast: white on the muted dark-mode teal (#57a68b)
+   is only ~2.9:1, so every solid-teal fill takes dark text instead.
    The ghost / icon-only play buttons sit on dark surfaces, so they
    keep a light green — a blanket .play-btn rule once painted them
    dark-on-dark (letter-card speaker, "শব্দে শব্দে শুনুন"). */
@@ -1168,7 +1168,7 @@ body.has-player .word-panel{bottom:calc(132px + max(env(safe-area-inset-bottom,0
 :root[data-theme="dark"] .next-step button small{color:rgba(6,35,28,.8)}
 :root[data-theme="dark"] .letter.sel .lname{color:rgba(6,35,28,.8)}
 :root[data-theme="dark"] .letter-title-row .play-btn,
-:root[data-theme="dark"] .play-btn.ghost{color:#4fd1a5}
+:root[data-theme="dark"] .play-btn.ghost{color:#6db59a}
 /* শুরুতে/মাঝে/শেষে highlight: the light-mode brown wash reads as a
    muddy stripe on dark — brighter amber ground, pale amber letter */
 :root[data-theme="dark"] .pos-word .hl{color:#ffdcb0;background:#8a4d16}
@@ -1203,7 +1203,7 @@ body.has-player .word-panel{bottom:calc(132px + max(env(safe-area-inset-bottom,0
 :root:not([data-theme]) .next-step button small{color:rgba(6,35,28,.8)}
 :root:not([data-theme]) .letter.sel .lname{color:rgba(6,35,28,.8)}
 :root:not([data-theme]) .letter-title-row .play-btn,
-:root:not([data-theme]) .play-btn.ghost{color:#4fd1a5}
+:root:not([data-theme]) .play-btn.ghost{color:#6db59a}
 :root:not([data-theme]) .pos-word .hl{color:#ffdcb0;background:#8a4d16}
 :root:not([data-theme]) .switch{border-color:#3a4740}
 :root:not([data-theme]) .switch::after{background:#c7d2ca}
@@ -1404,6 +1404,8 @@ body:has(#view-home.active){
   --h-ink:#0c3a26;--h-muted:#6b7f72;--h-line:#e2ece4;--h-card:#ffffff;
   padding-top:calc(22px + env(safe-area-inset-top,0px))}
 #view-home.active{display:flex;flex-direction:column;gap:var(--hgap);
+  /* নিচের জোড়া বক্স আর ট্যাব বারের মাঝে হোমের বাকি ফাঁকের সমান জায়গা */
+  padding-bottom:var(--hgap);
   height:calc(100vh - 66px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   height:calc(100dvh - 66px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 #view-home .head{display:flex;align-items:center;gap:11px;flex:none}
@@ -1523,30 +1525,37 @@ html[lang="en"] #view-home .quick-tile.kursi b{font-size:.62rem}
 #view-home .big-card .chev{position:absolute;right:16px;top:50%;
   transform:translateY(-50%);color:#0a7a44;display:grid;place-items:center}
 #view-home .big-card .chev svg{width:19px;height:19px}
-#view-home .pair{display:grid;grid-template-columns:1fr 1fr;gap:var(--hgap)}
+/* দুই বক্স হুবহু সমান: minmax(0,1fr) না হলে লম্বা সূরার নামের
+   nowrap লেখা শেষ-পড়া কলামটাকে টেনে বড় করে দেয় */
+#view-home .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:var(--hgap);align-items:stretch}
 #view-home .small-card{background:var(--h-card);border:1px solid var(--h-line);
   border-radius:18px;padding:clamp(8px,1.4dvh,11px) 12px;text-align:left;
-  min-height:0;height:100%;color:var(--h-ink);
+  min-height:0;min-width:0;width:100%;height:100%;color:var(--h-ink);
+  display:flex;flex-direction:column;align-items:stretch;
   transition:transform .16s,background .25s,border-color .25s}
 #view-home .small-card:active{transform:scale(.97)}
-#view-home .small-card .top{display:flex;align-items:center;gap:9px}
+#view-home .small-card .top{display:flex;align-items:center;gap:9px;
+  width:100%;min-width:0;margin-bottom:5px}
 #view-home .small-card .chip.detail{width:clamp(36px,5dvh,42px);
   height:clamp(36px,5dvh,42px);border-radius:13px;background:#f4f8f1;
   border-color:#e3eee0}
 #view-home .small-card .chip.detail svg{width:92%;height:92%;display:block}
-#view-home .small-card .txt{min-width:0}
+#view-home .small-card .txt{flex:1;min-width:0}
 #view-home .small-card .lab{display:block;font-size:.79rem;font-weight:700;
   color:#0a7a44;line-height:1.3}
+/* সমান বক্সে লম্বা সূরার নাম কেটে না গিয়ে পরের লাইনে নামে */
 #view-home .small-card .val{display:block;font-size:.86rem;font-weight:700;
-  line-height:1.35;color:#14261b;white-space:nowrap;overflow:hidden;
-  text-overflow:ellipsis}
+  line-height:1.35;color:#14261b;overflow-wrap:break-word}
+/* নিচের ব্যাজ/বার দুই বক্সেই তলায় সারিবদ্ধ থাকে */
 #view-home .small-card .streak{display:inline-flex;align-items:center;gap:4px;
+  align-self:flex-start;max-width:100%;
   background:#eef7f0;border:1px solid #cfe6d6;color:#0a7a44;font-size:.69rem;
   font-weight:600;line-height:1.6;padding:0 7px;border-radius:999px;
-  white-space:nowrap;margin-top:5px}
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:auto}
 #view-home .small-card .streak svg{width:11px;height:11px;flex:none}
 #view-home .small-card .bar{display:block;height:5px;border-radius:99px;
-  background:#e6ede8;overflow:hidden;margin-top:9px}
+  background:#e6ede8;overflow:hidden;margin-top:auto;margin-bottom:6px}
 #view-home .small-card .bar i{display:block;height:100%;width:0;
   background:#0a7a44;border-radius:99px;transition:width .5s ease}
 /* হোম ডার্ক */
@@ -1557,7 +1566,7 @@ html[lang="en"] #view-home .quick-tile.kursi b{font-size:.62rem}
   border-color:rgba(255,255,255,.09)}
 :root[data-theme="dark"] #view-home .search{color:#c4d8ca;
   border-color:rgba(255,255,255,.12)}
-:root[data-theme="dark"] #view-home .search:focus-within{border-color:rgba(143,215,155,.45)}
+:root[data-theme="dark"] #view-home .search:focus-within{border-color:rgba(157,191,166,.45)}
 :root[data-theme="dark"] #view-home .results{background:#1a241d;
   border-color:rgba(255,255,255,.09)}
 :root[data-theme="dark"] #view-home .results .home-search-row:hover{background:#223028}
@@ -1570,12 +1579,12 @@ html[lang="en"] #view-home .quick-tile.kursi b{font-size:.62rem}
 :root[data-theme="dark"] #view-home .small-card{background:#18241c}
 :root[data-theme="dark"] #view-home .small-card .chip.detail{background:#1d2b24;
   border-color:#2c4438}
-:root[data-theme="dark"] #view-home .small-card .lab{color:#4cc27a}
+:root[data-theme="dark"] #view-home .small-card .lab{color:#63a67e}
 :root[data-theme="dark"] #view-home .small-card .val{color:#e8f0ea}
 :root[data-theme="dark"] #view-home .small-card .streak{background:#1d3325;
-  border-color:rgba(143,215,155,.35);color:#8fd79b}
+  border-color:rgba(157,191,166,.35);color:#9dbfa6}
 :root[data-theme="dark"] #view-home .small-card .bar{background:#2a332e}
-:root[data-theme="dark"] #view-home .small-card .bar i{background:#4cc27a}
+:root[data-theme="dark"] #view-home .small-card .bar i{background:#63a67e}
 /* ছোট/খাটো স্ক্রিন: কার্ড যেন ন্যাভ বারের উপরে থাকে */
 @media(max-width:699px) and (max-height:780px){
   #view-home{padding-top:calc(14px + env(safe-area-inset-top,0px))}
@@ -1588,8 +1597,7 @@ html[lang="en"] #view-home .quick-tile.kursi b{font-size:.62rem}
   #view-home .quick-ico{height:32px}
   #view-home .sec-head h2{font-size:1rem}
   #view-home .big-card .chip.seal{width:44px;height:44px}
-  #view-home .small-card .streak{margin-top:3px}
-  #view-home .small-card .bar{margin-top:6px}
+  #view-home .small-card .top{margin-bottom:3px}
 }
 @media(max-width:699px) and (max-height:600px){
   /* খুব খাটো স্ক্রিনে এক-স্ক্রিন ফিট ছেড়ে স্ক্রল হতে দাও */
@@ -1693,7 +1701,7 @@ html:has(#view-path.active),body:has(#view-path.active){background:#ffffff}
   padding:8px 18px 6px 14px;font-size:1rem;font-weight:700;line-height:1.3;
   box-shadow:0 3px 10px rgba(7,60,38,.08);
   transition:transform .16s,background .2s}
-:root[data-theme="dark"] .letter-listen{background:#0f2c21;border-color:#2a5240;color:#8fd79b}
+:root[data-theme="dark"] .letter-listen{background:#0f2c21;border-color:#2a5240;color:#9dbfa6}
 .letter-listen:active{transform:scale(.95);background:#f4faf6}
 .letter-listen:focus-visible{outline-color:#016652}
 .letter-listen .ico{width:19px;height:19px}
@@ -1710,7 +1718,7 @@ html:has(#view-path.active),body:has(#view-path.active){background:#ffffff}
 :root[data-theme="dark"] [data-panel="letters"] .makhraj-strip{background:#1a2b22;border-color:#2a4436}
 [data-panel="letters"] .makhraj-svg{width:64px;height:64px}
 [data-panel="letters"] .makhraj-zone span{color:#0a7a44;font-size:.76rem}
-:root[data-theme="dark"] [data-panel="letters"] .makhraj-zone span{color:#4cc27a}
+:root[data-theme="dark"] [data-panel="letters"] .makhraj-zone span{color:#63a67e}
 [data-panel="letters"] .makhraj-zone b{font-size:.95rem;color:var(--h-ink)}
 [data-panel="letters"] .makhraj-zone p{color:var(--h-muted);font-size:.84rem;line-height:1.5;margin-top:1px}
 .letter-tip{display:flex;gap:9px;align-items:flex-start;background:#fdf6e0;
@@ -1729,9 +1737,9 @@ html:has(#view-path.active),body:has(#view-path.active){background:#ffffff}
 [data-panel="letters"] .pos-card:active{transform:scale(.96);background:#dcefe2}
 :root[data-theme="dark"] [data-panel="letters"] .pos-card{background:#1a3d2f;border-color:#2a5240}
 [data-panel="letters"] .pos-label{background:#ffffff;color:#016652;font-size:.74rem;padding:1px 10px}
-:root[data-theme="dark"] [data-panel="letters"] .pos-label{background:#0f2c21;color:#8fd79b}
+:root[data-theme="dark"] [data-panel="letters"] .pos-label{background:#0f2c21;color:#9dbfa6}
 [data-panel="letters"] .pos-form{color:#016652;font-size:1.75rem;line-height:1.35}
-:root[data-theme="dark"] [data-panel="letters"] .pos-form{color:#8fd79b}
+:root[data-theme="dark"] [data-panel="letters"] .pos-form{color:#9dbfa6}
 [data-panel="letters"] .pos-divider{background:#cfe3d6}
 :root[data-theme="dark"] [data-panel="letters"] .pos-divider{background:#2a5240}
 [data-panel="letters"] .pos-word .ar{font-size:1.3rem;line-height:1.5}
@@ -1741,7 +1749,7 @@ html:has(#view-path.active),body:has(#view-path.active){background:#ffffff}
   box-shadow:inset 0 -.14em 0 #c96a1e}
 [data-panel="letters"] .pos-word small{font-size:.76rem;color:var(--h-muted)}
 [data-panel="letters"] .pos-card .pos-spk{color:#0a7a44}
-:root[data-theme="dark"] [data-panel="letters"] .pos-card .pos-spk{color:#4cc27a}
+:root[data-theme="dark"] [data-panel="letters"] .pos-card .pos-spk{color:#63a67e}
 /* আগের / পরের: বড় ট্যাপ, মাঝে অগ্রগতি */
 [data-panel="letters"] .letter-nav{gap:8px;margin-top:10px;align-items:stretch}
 [data-panel="letters"] .letter-nav button{border-radius:999px;min-height:44px;
@@ -1770,7 +1778,7 @@ html:has(#view-path.active),body:has(#view-path.active){background:#ffffff}
   transition:transform .16s,background .2s}
 .letters-play-all:active{transform:scale(.96);background:#dcefe2}
 .letters-play-all .ico{width:17px;height:17px}
-:root[data-theme="dark"] .letters-play-all{background:#1a3d2f;border-color:#2a5240;color:#8fd79b}
+:root[data-theme="dark"] .letters-play-all{background:#1a3d2f;border-color:#2a5240;color:#9dbfa6}
 [data-panel="letters"] .letter-grid{gap:8px;margin:10px 0 2px}
 [data-panel="letters"] .letter{position:relative;background:var(--h-card);
   border:1px solid var(--h-line);border-radius:16px;padding:8px 2px 7px;min-height:76px;
@@ -1786,7 +1794,7 @@ html:has(#view-path.active),body:has(#view-path.active){background:#ffffff}
 [data-panel="letters"] .letter.sel .glyph{color:#ffffff}
 [data-panel="letters"] .letter.sel .lname{color:rgba(255,255,255,.88)}
 [data-panel="letters"] .letter.sel .lnum{color:#f1c559}
-:root[data-theme="dark"] [data-panel="letters"] .letter .glyph{color:#8fd79b}
+:root[data-theme="dark"] [data-panel="letters"] .letter .glyph{color:#9dbfa6}
 :root[data-theme="dark"] [data-panel="letters"] .letter.sel .glyph{color:#ffffff}
 @media(max-width:380px){
   [data-panel="letters"] .letter-grid{grid-template-columns:repeat(5,1fr);gap:8px}
@@ -1802,9 +1810,9 @@ html:has(#view-path.active),body:has(#view-path.active){background:#ffffff}
 [data-panel="letters"] .lp-card{background:var(--h-card);border:1px solid var(--h-line);
   border-radius:24px;padding:18px 16px 16px;box-shadow:0 8px 22px rgba(7,60,38,.07)}
 [data-panel="letters"] .lp-pos{background:#e9f4ee;color:#016652;font-size:.86rem;padding:3px 15px}
-:root[data-theme="dark"] [data-panel="letters"] .lp-pos{background:#1a3d2f;color:#8fd79b}
+:root[data-theme="dark"] [data-panel="letters"] .lp-pos{background:#1a3d2f;color:#9dbfa6}
 [data-panel="letters"] .lp-form{color:#016652;min-height:118px}
-:root[data-theme="dark"] [data-panel="letters"] .lp-form{color:#8fd79b}
+:root[data-theme="dark"] [data-panel="letters"] .lp-form{color:#9dbfa6}
 [data-panel="letters"] .lp-opts{gap:10px}
 [data-panel="letters"] .lp-opts button{background:#f2f7f3;border:2px solid var(--h-line);
   border-radius:16px;min-height:56px;font-size:1.06rem;color:var(--h-ink)}
@@ -1812,7 +1820,7 @@ html:has(#view-path.active),body:has(#view-path.active){background:#ffffff}
 [data-panel="letters"] .lp-opts button.right{background:#016652;border-color:#016652;color:#ffffff}
 [data-panel="letters"] .lp-actions button{border-radius:999px;min-height:52px;font-size:1rem}
 [data-panel="letters"] .lp-replay{background:#e9f4ee;color:#016652}
-:root[data-theme="dark"] [data-panel="letters"] .lp-replay{background:#1a3d2f;color:#8fd79b}
+:root[data-theme="dark"] [data-panel="letters"] .lp-replay{background:#1a3d2f;color:#9dbfa6}
 [data-panel="letters"] .lp-next{background:#016652}
 [data-panel="letters"] .next-step{margin-top:22px}
 [data-panel="letters"] .next-step button{background:#016652;border-radius:20px;
@@ -1840,14 +1848,14 @@ html:has(#view-path.active),body:has(#view-path.active){background:#ffffff}
 [data-panel="charts"] .sign:active{transform:scale(.96);background:#dcefe2}
 :root[data-theme="dark"] [data-panel="charts"] .sign{background:#1a3d2f;border-color:#2a5240}
 [data-panel="charts"] .sign .spk{color:#0a7a44}
-:root[data-theme="dark"] [data-panel="charts"] .sign .spk{color:#4cc27a}
+:root[data-theme="dark"] [data-panel="charts"] .sign .spk{color:#63a67e}
 [data-panel="charts"] .sign .ar{font-size:clamp(1.3rem,6vw,1.7rem);line-height:1.45;
   color:#016652;white-space:nowrap}
-:root[data-theme="dark"] [data-panel="charts"] .sign .ar{color:#8fd79b}
+:root[data-theme="dark"] [data-panel="charts"] .sign .ar{color:#9dbfa6}
 [data-panel="charts"] .sign small{color:var(--h-muted);font-size:.78rem;
   font-weight:600;line-height:1.45}
 [data-panel="charts"] .sign .sign-mean{color:#0a7a44;font-size:.72rem}
-:root[data-theme="dark"] [data-panel="charts"] .sign .sign-mean{color:#4cc27a}
+:root[data-theme="dark"] [data-panel="charts"] .sign .sign-mean{color:#63a67e}
 [data-panel="charts"] .sign.speaking{outline:3px solid #f1c559;outline-offset:1px}
 /* একসাথে শুনুন: হালকা সবুজ গোল পিল, পুরো প্রস্থ */
 [data-panel="charts"] .drill-btn{display:flex;align-items:center;justify-content:center;
@@ -1856,7 +1864,7 @@ html:has(#view-path.active),body:has(#view-path.active){background:#ffffff}
   padding:9px 18px;min-height:46px;transition:transform .16s,background .2s}
 [data-panel="charts"] .drill-btn:active{transform:scale(.98);background:#dcefe2}
 :root[data-theme="dark"] [data-panel="charts"] .drill-btn{background:#1a3d2f;
-  border-color:#2a5240;color:#8fd79b}
+  border-color:#2a5240;color:#9dbfa6}
 /* প্রথম কার্ড (হারকাত): অক্ষর কার্ডের মতো বড় সবুজ হিরো */
 [data-panel="charts"] .chart-grid .chart:first-child{background:#016652;border-color:#016652;
   box-shadow:0 8px 20px rgba(1,102,82,.28)}
@@ -1889,9 +1897,9 @@ html:has(#view-path.active),body:has(#view-path.active){background:#ffffff}
 [data-panel="charts"] .hk-tile:active{transform:scale(.94)}
 @media(hover:hover){[data-panel="charts"] .hk-tile:hover{border-color:#b9d4c0}}
 [data-panel="charts"] .hk-tile .spk{color:#0a7a44}
-:root[data-theme="dark"] [data-panel="charts"] .hk-tile .spk{color:#4cc27a}
+:root[data-theme="dark"] [data-panel="charts"] .hk-tile .spk{color:#63a67e}
 [data-panel="charts"] .hk-tile .ar{font-size:1.9rem;line-height:1.45;color:#0a5c36}
-:root[data-theme="dark"] [data-panel="charts"] .hk-tile .ar{color:#8fd79b}
+:root[data-theme="dark"] [data-panel="charts"] .hk-tile .ar{color:#9dbfa6}
 [data-panel="charts"] .hk-tile small{color:var(--h-muted);font-size:.8rem}
 [data-panel="charts"] .hk-tile.speaking{background:#016652;border-color:#016652;
   outline:3px solid #f1c559;outline-offset:1px}
@@ -1935,7 +1943,7 @@ html:has(#view-tajweed.active),body:has(#view-tajweed.active){background:#ffffff
 #view-tajweed .waqf-wrap summary{padding:11px 13px;min-height:0;gap:11px}
 #view-tajweed .waqf-badge{width:44px;height:44px;border-radius:14px;
   background:#ffffff;color:#016652;box-shadow:0 4px 12px rgba(7,60,38,.14)}
-:root[data-theme="dark"] #view-tajweed .waqf-badge{background:#0f2c21;color:#8fd79b}
+:root[data-theme="dark"] #view-tajweed .waqf-badge{background:#0f2c21;color:#9dbfa6}
 #view-tajweed .waqf-sum-main b{color:#0a4d2a;font-size:1rem;line-height:1.35}
 :root[data-theme="dark"] #view-tajweed .waqf-sum-main b{color:#ffffff}
 #view-tajweed .waqf-sum-main small{display:block;color:#5c7264;font-size:.82rem;
@@ -1944,7 +1952,7 @@ html:has(#view-tajweed.active),body:has(#view-tajweed.active){background:#ffffff
 #view-tajweed .waqf-wrap summary .chev{flex:none;width:32px;height:32px;
   display:grid;place-items:center;border-radius:999px;background:#ffffff;
   color:#0a7a44;font-size:1.15rem;padding-bottom:2px}
-:root[data-theme="dark"] #view-tajweed .waqf-wrap summary .chev{background:#0f2c21;color:#8fd79b}
+:root[data-theme="dark"] #view-tajweed .waqf-wrap summary .chev{background:#0f2c21;color:#9dbfa6}
 #view-tajweed .waqf-body{border-top:1px solid #d5e7dc;padding:2px 12px 14px}
 :root[data-theme="dark"] #view-tajweed .waqf-body{border-top-color:#2a5240}
 #view-tajweed .waqf-intro{color:#33523f;font-size:.9rem;line-height:1.75;margin:11px 3px 2px}
@@ -1968,7 +1976,7 @@ html:has(#view-tajweed.active),body:has(#view-tajweed.active){background:#ffffff
 #view-tajweed .waqf-sym{width:54px;min-height:54px;background:#e9f4ee;
   border:1px solid #d5e7dc;border-radius:14px;color:#016652}
 :root[data-theme="dark"] #view-tajweed .waqf-sym{background:#0f2c21;
-  border-color:#2a5240;color:#8fd79b}
+  border-color:#2a5240;color:#9dbfa6}
 #view-tajweed .waqf-head b{color:var(--h-ink);font-size:.97rem}
 #view-tajweed .waqf-main small{color:var(--h-muted);font-size:.87rem;line-height:1.65}
 #view-tajweed .waqf-ex{color:var(--h-ink)}
@@ -1985,11 +1993,11 @@ html:has(#view-tajweed.active),body:has(#view-tajweed.active){background:#ffffff
 #view-tajweed .qari-sym{width:50px;min-height:50px;background:#e9f4ee;
   border:1px solid #d5e7dc;border-radius:14px;color:#016652}
 :root[data-theme="dark"] #view-tajweed .qari-sym{background:#0f2c21;
-  border-color:#2a5240;color:#8fd79b}
+  border-color:#2a5240;color:#9dbfa6}
 #view-tajweed .mini-sign{background:var(--h-card);border:1px solid var(--h-line);
   border-radius:14px;color:var(--h-ink)}
 #view-tajweed .mini-sign .ar{color:#016652}
-:root[data-theme="dark"] #view-tajweed .mini-sign .ar{color:#8fd79b}
+:root[data-theme="dark"] #view-tajweed .mini-sign .ar{color:#9dbfa6}
 /* সার্চ: হোমের সার্চ বারের মতো গোল পিল, স্ক্রলেও উপরে আটকে থাকে
    যাতে ৪৬ নিয়মের মাঝখান থেকেও খোঁজা যায় */
 #view-tajweed #rule-search{position:sticky;
@@ -2001,7 +2009,7 @@ html:has(#view-tajweed.active),body:has(#view-tajweed.active){background:#ffffff
   box-shadow:0 -16px 0 2px var(--h-bg),0 6px 18px rgba(7,60,38,.08)}
 #view-tajweed #rule-search::placeholder{color:var(--h-muted);font-weight:400;opacity:1}
 #view-tajweed #rule-search:focus{outline:none;border-color:#b9d4c0}
-:root[data-theme="dark"] #view-tajweed #rule-search:focus{border-color:rgba(143,215,155,.45)}
+:root[data-theme="dark"] #view-tajweed #rule-search:focus{border-color:rgba(157,191,166,.45)}
 /* বিষয় ফিল্টার: গোল পিল, বাছাইটা সবুজ (হারকাতের সুইচের মতো) */
 #view-tajweed .rule-cats{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
 #view-tajweed .rule-cats button{background:var(--h-card);border:1px solid var(--h-line);
@@ -2010,7 +2018,7 @@ html:has(#view-tajweed.active),body:has(#view-tajweed.active){background:#ffffff
 #view-tajweed .rule-cats button:active{transform:scale(.96)}
 #view-tajweed .rule-cats button .cat-count{font-size:.78rem;font-weight:700;
   color:#0a7a44;margin-inline-start:5px}
-:root[data-theme="dark"] #view-tajweed .rule-cats button .cat-count{color:#4cc27a}
+:root[data-theme="dark"] #view-tajweed .rule-cats button .cat-count{color:#63a67e}
 #view-tajweed .rule-cats button.sel{background:#016652;border-color:#016652;
   color:#ffffff;font-weight:700;box-shadow:0 4px 12px rgba(1,102,82,.28)}
 #view-tajweed .rule-cats button.sel .cat-count{color:#f1c559}
@@ -2022,7 +2030,7 @@ html:has(#view-tajweed.active),body:has(#view-tajweed.active){background:#ffffff
 #view-tajweed .tj-guide-wrap summary .chev{width:28px;height:28px;flex:none;
   display:grid;place-items:center;border-radius:999px;background:#e9f4ee;
   color:#0a7a44;font-size:1.05rem;padding-bottom:2px}
-:root[data-theme="dark"] #view-tajweed .tj-guide-wrap summary .chev{background:#1a3d2f;color:#8fd79b}
+:root[data-theme="dark"] #view-tajweed .tj-guide-wrap summary .chev{background:#1a3d2f;color:#9dbfa6}
 #view-tajweed .tj-guide{background:var(--h-card);border:1px solid var(--h-line);
   border-radius:16px;padding:11px 13px;gap:7px}
 #view-tajweed .tj-guide span{background:#f2f7f3;border-radius:999px;
@@ -2041,7 +2049,7 @@ html:has(#view-tajweed.active),body:has(#view-tajweed.active){background:#ffffff
   display:grid;place-items:center;
   background:#e9f4ee;border:1px solid #d5e7dc;color:#016652;font-size:1rem;font-weight:700}
 :root[data-theme="dark"] #view-tajweed .rule-no{background:#1a3d2f;
-  border-color:#2a5240;color:#8fd79b}
+  border-color:#2a5240;color:#9dbfa6}
 #view-tajweed .rule-no.extra{width:auto;height:auto;padding:5px 12px;
   border-radius:999px;background:#f1c559;border-color:#f1c559;color:#013d2e;font-size:.8rem}
 #view-tajweed .rule-head-main{flex:1;min-width:0}
@@ -2049,11 +2057,11 @@ html:has(#view-tajweed.active),body:has(#view-tajweed.active){background:#ffffff
   color:var(--h-ink);line-height:1.4;min-width:0}
 #view-tajweed .rule-head-main .amount{display:block;color:#0a7a44;
   font-size:.83rem;font-weight:700;line-height:1.5;white-space:normal}
-:root[data-theme="dark"] #view-tajweed .rule-head-main .amount{color:#4cc27a}
+:root[data-theme="dark"] #view-tajweed .rule-head-main .amount{color:#63a67e}
 #view-tajweed .rule-head .chev{flex:none;width:32px;height:32px;
   display:grid;place-items:center;border-radius:999px;background:#e9f4ee;
   color:#0a7a44;font-size:1.15rem;padding-bottom:2px}
-:root[data-theme="dark"] #view-tajweed .rule-head .chev{background:#1a3d2f;color:#8fd79b}
+:root[data-theme="dark"] #view-tajweed .rule-head .chev{background:#1a3d2f;color:#9dbfa6}
 /* খোলা নিয়মটা হাইলাইট: হালকা সবুজ মাথা, নম্বর গাঢ় সবুজ */
 #view-tajweed .rule.open{border-color:#b9d4c0;
   box-shadow:0 8px 20px rgba(7,60,38,.10)}
@@ -2090,7 +2098,7 @@ html:has(#view-tajweed.active),body:has(#view-tajweed.active){background:#ffffff
 :root[data-theme="dark"] #view-tajweed .rule-body p{color:#d3e2d8}
 #view-tajweed .rule-meaning{color:#33523f}
 #view-tajweed .rule-meaning b{color:#0a7a44}
-:root[data-theme="dark"] #view-tajweed .rule-meaning b{color:#4cc27a}
+:root[data-theme="dark"] #view-tajweed .rule-meaning b{color:#63a67e}
 /* রঙের লিজেন্ড: ছোট পিলে */
 #view-tajweed .tj-legend{gap:7px;margin-top:11px}
 #view-tajweed .tj-legend span{background:#f2f7f3;border-radius:999px;
@@ -2155,18 +2163,18 @@ html[data-theme="dark"]:has(#view-settings.active),
   transition:background .2s,color .2s}
 #view-settings .set-ico svg{width:22px;height:22px}
 :root[data-theme="dark"] #view-settings .set-ico{background:#1a3d2f;
-  border-color:#2a5240;color:#8fd79b}
+  border-color:#2a5240;color:#9dbfa6}
 #view-settings .set-head-main{flex:1;min-width:0}
 #view-settings .set-title{display:block;font-size:1.02rem;font-weight:700;
   color:var(--h-ink);line-height:1.4}
 #view-settings .set-summary{display:block;color:#0a7a44;font-size:.83rem;
   font-weight:700;line-height:1.5;white-space:normal;overflow:visible;
   text-align:left}
-:root[data-theme="dark"] #view-settings .set-summary{color:#4cc27a}
+:root[data-theme="dark"] #view-settings .set-summary{color:#63a67e}
 #view-settings .set-chev{flex:none;width:32px;height:32px;border-radius:999px;
   display:grid;place-items:center;background:#e9f4ee;color:#0a7a44}
 #view-settings .set-chev svg{width:16px;height:16px}
-:root[data-theme="dark"] #view-settings .set-chev{background:#1a3d2f;color:#8fd79b}
+:root[data-theme="dark"] #view-settings .set-chev{background:#1a3d2f;color:#9dbfa6}
 /* খোলা গ্রুপ: হালকা সবুজ মাথা, আইকন গাঢ় সবুজ (তাজবীদের নিয়মের মতো) */
 #view-settings .set-group.open{border-color:#b9d4c0;
   box-shadow:0 8px 20px rgba(7,60,38,.10)}
@@ -2213,7 +2221,7 @@ html[data-theme="dark"]:has(#view-settings.active),
   background:#e9f4ee;color:#0a7a44}
 :root[data-theme="dark"] #view-settings .set-state{background:#1d2921}
 :root[data-theme="dark"] #view-settings .set-toggle[aria-pressed="true"] .set-state{
-  background:#1a3d2f;color:#8fd79b}
+  background:#1a3d2f;color:#9dbfa6}
 #view-settings .switch{background:#e6ede8;border-color:var(--h-line)}
 #view-settings .set-toggle[aria-pressed="true"] .switch{background:#016652;
   border-color:#016652}
@@ -2238,11 +2246,28 @@ html[data-theme="dark"]:has(#view-settings.active),
 /* ক্যাশ মোছা: পুরো প্রস্থের বড় ট্যাপ */
 #view-settings .danger-btn{width:100%;border-radius:16px;min-height:52px;margin-top:12px}
 #view-settings .danger-btn:active{transform:scale(.985)}
+/* সব সূরা ডাউনলোড: বড় সবুজ বাটন + অগ্রগতির বার */
+#view-settings .dl-btn{width:100%;min-height:54px;border-radius:16px;margin-top:14px;
+  background:#016652;color:#ffffff;font-weight:800;font-size:1rem}
+#view-settings .dl-btn:active{transform:scale(.985)}
+#view-settings .dl-btn[disabled]{background:#9db8ab;cursor:default}
+#view-settings .dl-cancel{background:#eef6f1;color:#016652;border:1px solid #b9d4c0}
+:root[data-theme="dark"] #view-settings .dl-cancel{background:#1a2b22;color:#9dbfa6;
+  border-color:#2a5240}
+#view-settings .dl-progress{margin-top:14px}
+#view-settings .dl-bar{height:10px;border-radius:999px;background:#e2ece4;overflow:hidden}
+#view-settings .dl-bar span{display:block;height:100%;width:0;background:#016652;
+  border-radius:999px;transition:width .3s ease}
+:root[data-theme="dark"] #view-settings .dl-bar{background:#1d2921}
+:root[data-theme="dark"] #view-settings .dl-bar span{background:#63a67e}
+#view-settings .dl-text{margin-top:8px;color:var(--h-ink);font-size:.9rem;font-weight:700}
+#view-settings [hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){#view-settings .dl-bar span{transition:none}}
 /* তথ্য ও সোর্স */
 #view-settings .set-about{color:var(--h-muted);line-height:1.8}
 #view-settings .set-about b{color:var(--h-ink)}
 #view-settings .set-about a{color:#0a7a44}
-:root[data-theme="dark"] #view-settings .set-about a{color:#4cc27a}
+:root[data-theme="dark"] #view-settings .set-about a{color:#63a67e}
 /* ডেভেলপার ক্রেডিট: সেটিংসের একদম নিচে আলাদা সবুজ কার্ড, কিন্তু
    কমপ্যাক্ট এক সারিতে — বামে ছোট আইকন, পাশে লেবেল ও নাম,
    নামের নিচে ছোট সাদা পিলে ওয়েবসাইট */
@@ -2257,6 +2282,25 @@ html[data-theme="dark"]:has(#view-settings.active),
   width:110px;height:110px;top:-72px;right:-36px}
 :root[data-theme="dark"] #view-settings .set-dev{background:#0d4a3a;
   border:1px solid rgba(255,255,255,.08);box-shadow:none}
+/* ডার্ক মোডে বড় সবুজ ব্লক (সেটিংস হিরো, বড় বাটন) উজ্জ্বল #016652-এর
+   বদলে ডেভ কার্ডের গাঢ় নরম সবুজে — বড় জায়গায় ওই সবুজ চোখে লাগে।
+   লেখা সাদা (আগে next-step-এ গাঢ় লেখা পড়ে যাচ্ছিল)। */
+:root[data-theme="dark"] #view-settings .set-hero{background:#0d4a3a;
+  border:1px solid rgba(255,255,255,.08)}
+:root[data-theme="dark"] #view-settings .set-hero-ico{color:#0d4a3a}
+:root[data-theme="dark"] [data-panel="letters"] .next-step button,
+:root[data-theme="dark"] [data-panel="charts"] .next-step button,
+:root[data-theme="dark"] #view-tajweed .next-step button,
+:root[data-theme="dark"] #view-settings .dl-btn{background:#0d4a3a;
+  color:#ffffff;box-shadow:none}
+:root[data-theme="dark"] [data-panel="letters"] .next-step button small,
+:root[data-theme="dark"] [data-panel="charts"] .next-step button small,
+:root[data-theme="dark"] #view-tajweed .next-step button small{
+  color:rgba(255,255,255,.78)}
+:root[data-theme="dark"] [data-panel="letters"] .letter.sel,
+:root[data-theme="dark"] [data-panel="letters"] .letter.sel .glyph{color:#ffffff}
+:root[data-theme="dark"] [data-panel="letters"] .letter.sel .lname{
+  color:rgba(255,255,255,.85)}
 #view-settings .set-dev-ico{position:relative;z-index:1;flex:none;display:grid;
   place-items:center;width:40px;height:40px;border-radius:50%;
   background:#ffffff;color:#016652;box-shadow:0 4px 10px rgba(0,0,0,.16)}
@@ -2999,6 +3043,18 @@ meaningHint:"শব্দে শব্দে অর্থ ফাতিহা ও
 setTranslit:"বাংলা উচ্চারণ",setArabicOnly:"শুধু আরবি",arabicOnlyHint:"চালু করলে বাংলা অর্থ ও উচ্চারণ লুকিয়ে যাবে, ডিজাইন একই থাকবে — সূরা আসল মুসহাফের মতো ঘন, লাগালাগি টানা লেখায় আসবে, প্রতিটি আয়াতের শেষে ছোট গোল চিহ্নে আরবি নম্বর (١٢٣)। মাদের রঙ থাকবে — বোঝা যাবে কোথায় কত টানতে হবে। গোল চিহ্নে ট্যাপ করলে আয়াত বাজবে, শব্দে ট্যাপ করলে শব্দ।",setMushafStyle:"শুধু আরবির স্টাইল",mushafStyleMushaf:"মুসহাফ",mushafStyleNoorani:"নূরানী কুরআন",mushafStyleHint:"মুসহাফে লেখা ঘন ও লাগালাগি। নূরানীতে অক্ষর বড় ও পরিষ্কার, ফাঁক একটু বেশি — শেখার সময় পড়তে সহজ। শুধু আরবি চালু থাকলেই এই স্টাইল দেখাবে।",arabicOnlyOn:"শুধু আরবি চালু — অর্থ ও উচ্চারণ লুকানো, মাদ রঙসহ",arabicOnlyOff:"শুধু আরবি বন্ধ — অর্থ ও উচ্চারণ দেখাবে",setMaddColour:"মাদের রঙ",
 setQari:"কারী (তিলাওয়াত)",qariHint:"আয়াত ও সূরার তিলাওয়াতে এই কারীর কণ্ঠ বাজবে।",
 setAudio:"অডিও",setQariSpeed:"কারী ও শোনার গতি",setCache:"অফলাইন ও অডিও ক্যাশ",setOn:"চালু",setOff:"বন্ধ",clearCache:"সেভ করা অডিও মুছুন",
+setDownload:"সব সূরা ডাউনলোড",dlQari:"কারী বাছুন",
+dlHint:"এক ক্লিকে বাছাই করা কারীর ১১৪ সূরার পুরো তিলাওয়াত ফোনে ডাউনলোড হয়ে যাবে — পরে ইন্টারনেট ছাড়াই শোনা যাবে। জায়গা লাগতে পারে প্রায় ১–২ GB, তাই Wi-Fi-তে ডাউনলোড করা ভালো। মাঝপথে বন্ধ করলে পরে আবার শুরু করলেই বাকিটা নামবে। এখানে কারী বাছলে শোনার কারী বদলাবে না।",
+dlBtn:"সব সূরা ডাউনলোড করুন",dlResume:"বাকিটা ডাউনলোড করুন",dlAllDone:"সব ডাউনলোড করা আছে ✓",
+dlCancel:"ডাউনলোড বন্ধ করুন",dlDelete:"এই কারীর ডাউনলোড মোছুন",dlDeleted:"ডাউনলোড মোছা হয়েছে",
+dlComplete:"সব সূরা ডাউনলোড হয়েছে ✓ এখন অফলাইনেও শোনা যাবে",
+dlStopped:"ডাউনলোড বন্ধ করা হয়েছে — পরে আবার শুরু করলে বাকিটা নামবে।",
+dlOffline:"ইন্টারনেট নেই — ইন্টারনেট চালু করে আবার চেষ্টা করুন।",
+dlNoCache:"এই ব্রাউজারে ডাউনলোড সেভ করা যায় না।",
+dlFull:"ফোনে জায়গা শেষ হয়ে গেছে — কিছু জায়গা খালি করে আবার শুরু করলে বাকিটা নামবে।",
+dlSomeFail:"কিছু আয়াত নামেনি — আবার ডাউনলোড শুরু করলে শুধু বাকিগুলো নামবে।",
+dlPartial:"আংশিক ডাউনলোড",dlAyahWord:"আয়াত",dlFailedWord:"নামেনি",
+dlSummaryNone:"১১৪ সূরা · অফলাইনে শুনুন",dlDownloading:"ডাউনলোড হচ্ছে",
 setSpeed:"শোনার গতি",speedBtn:"শোনার গতি বদলান",
 speedNote:"সব অডিওতেই এই গতি চলবে।",
 setAbout:"তথ্য ও সোর্স",sessionNote:"সেটিংস ফোনেই সেভ থাকে — আবার খুললেও একই থাকবে।",
@@ -3070,6 +3126,18 @@ meaningHint:"Word-by-word meaning is in Al-Fatihah and Al-Ikhlas.",
 setTranslit:"Bengali pronunciation",setArabicOnly:"Arabic only",arabicOnlyHint:"When on, Bengali meaning and pronunciation are hidden and the design stays the same — the surah runs on dense and close like a printed mushaf, with the ayah number in Arabic numerals (١٢٣) in a small round marker at each ayah's end. Madd colours stay, so stretch lengths are clear. Tap a marker to hear the ayah, a word to hear the word.",setMushafStyle:"Arabic-only style",mushafStyleMushaf:"Mushaf",mushafStyleNoorani:"Noorani Quran",mushafStyleHint:"Mushaf is dense and close-set. Noorani has larger, clearer letters with a little more space — easier while learning. This style shows while Arabic only is on.",arabicOnlyOn:"Arabic only on — meaning & pronunciation hidden, madd colours kept",arabicOnlyOff:"Arabic only off — meaning & pronunciation shown",setMaddColour:"Madd colours",
 setQari:"Qari (recitation)",qariHint:"Ayah and surah recitation will use this qari.",
 setAudio:"Audio",setQariSpeed:"Qari & listening speed",setCache:"Offline & audio cache",setOn:"On",setOff:"Off",clearCache:"Delete saved audio",
+setDownload:"Download all surahs",dlQari:"Choose a qari",
+dlHint:"One tap downloads the chosen qari's recitation of all 114 surahs to this device — then it plays without internet. It can take about 1–2 GB, so Wi-Fi is best. If you stop midway, starting again downloads only the rest. Choosing a qari here does not change the listening qari.",
+dlBtn:"Download all surahs",dlResume:"Download the rest",dlAllDone:"All downloaded ✓",
+dlCancel:"Stop download",dlDelete:"Delete this qari's download",dlDeleted:"Download deleted",
+dlComplete:"All surahs downloaded ✓ Now plays offline too",
+dlStopped:"Download stopped — start again later to get the rest.",
+dlOffline:"No internet — turn it on and try again.",
+dlNoCache:"Downloads cannot be saved in this browser.",
+dlFull:"The device storage is full — free some space and start again to get the rest.",
+dlSomeFail:"Some ayahs did not download — starting again fetches only the rest.",
+dlPartial:"Partly downloaded",dlAyahWord:"ayahs",dlFailedWord:"failed",
+dlSummaryNone:"114 surahs · listen offline",dlDownloading:"Downloading",
 setSpeed:"Listening speed",speedBtn:"Change listening speed",
 speedNote:"This speed applies to all audio.",
 setAbout:"About & sources",sessionNote:"Settings are saved on this device.",
@@ -3463,6 +3531,21 @@ async function updateCacheInfo(){
   const el=document.getElementById("cache-info");
   const sum=document.querySelector('[data-set-summary="cache"]');
   if(!el)return;
+  if(window.AndroidBridge&&AndroidBridge.audioCacheInfo){
+    try{
+      const parts=String(AndroidBridge.audioCacheInfo()).split(",");
+      const n=+parts[0]||0,total=+parts[1]||0;
+      el.innerHTML=n
+        ?(LANG==="en"?"Saved audio: <b>"+bn(n)+" clips</b> · about <b>"+fmtSize(total)+"</b> — these play without internet."
+          :"সেভ করা অডিও: <b>"+bn(n)+"টি</b> · প্রায় <b>"+fmtSize(total)+"</b> — এগুলো ইন্টারনেট ছাড়াই বাজবে।")
+        :(LANG==="en"?"No audio saved yet — tap a letter or word once and it will be saved."
+          :"এখনো কোনো অডিও সেভ হয়নি — অক্ষর বা শব্দে প্রথমবার ট্যাপ করলেই সেভ হয়ে যাবে।");
+      if(sum)sum.textContent=n
+        ?bn(n)+(LANG==="en"?" clips · ":"টি · ")+fmtSize(total)
+        :(LANG==="en"?"None saved":"সেভ নেই");
+      return;
+    }catch(e){}
+  }
   if(!("caches" in window)){el.textContent=LANG==="en"?"Audio cannot be saved in this browser — everything plays online.":"এই ব্রাউজারে অডিও সেভ করা যায় না — সব অডিও অনলাইনে বাজবে।";
     if(sum)sum.textContent=LANG==="en"?"Online only":"অনলাইনে বাজবে";return;}
   try{
@@ -3470,6 +3553,10 @@ async function updateCacheInfo(){
     const keys=await cache.keys();
     let total=0;
     for(const req of keys){
+      /* opaque tilawat / 99-names copies report no readable size;
+         skip them instead of reading gigabytes back after a bulk
+         download */
+      if(/^https:\/\/(cdn\.islamic\.network|quranaudio\.myislam\.org)\//.test(req.url))continue;
       const hit=await cache.match(req);
       if(hit)total+=(await hit.blob()).size;
     }
@@ -3489,7 +3576,7 @@ async function updateCacheInfo(){
 async function updateOfflineInfo(){
   const el=document.getElementById("offline-info");
   if(!el)return;
-  let ready=!!window.__offlineReady;
+  let ready=!!window.__offlineReady||!!(window.AndroidBridge&&AndroidBridge.audioCacheInfo);
   if(!ready&&"caches" in window){
     try{
       const cache=await caches.open("quran-shikkha-shell-v1");
@@ -4062,6 +4149,9 @@ function audioFail(){
 /* Resolve a clip to a playable src: cached copy first, else download +
    save, else (no CORS / cache failure) plain streaming. Never throws. */
 async function resolveSrc(url){
+  if(window.AndroidBridge&&AndroidBridge.downloadAudio){
+    return{src:url,cached:false};
+  }
   if(!cacheable(url)||!("caches" in window)){
     return navigator.onLine?{src:url,cached:false}:null;
   }
@@ -4083,6 +4173,10 @@ async function resolveSrc(url){
 /* Download the next word clip into the cache while this one plays, so
    sequenced examples do not gap between words. Fire-and-forget. */
 function prefetchClip(url){
+  if(window.AndroidBridge&&AndroidBridge.downloadAudio){
+    if(navigator.onLine)fetch(url,{mode:"cors"}).catch(()=>{});
+    return;
+  }
   if(!cacheable(url)||!("caches" in window)||!navigator.onLine)return;
   caches.open(AUDIO_CACHE).then(async cache=>{
     if(await cache.match(url))return;
@@ -4239,8 +4333,9 @@ window.addEventListener("keydown",e=>{
 document.addEventListener("click",e=>{
   if(e.target.closest("#cache-clear")){
     (async()=>{
-      try{if("caches" in window)await caches.delete(AUDIO_CACHE);}catch(err){}
+      try{if("caches" in window)await caches.delete(AUDIO_CACHE);}catch(err){}try{if(window.AndroidBridge&&AndroidBridge.clearAudioCache)AndroidBridge.clearAudioCache();}catch(err){}
       $$(".offline-ready").forEach(el=>{el.classList.remove("offline-ready");el.removeAttribute("title");});
+      if(typeof DL!=="undefined"){DL.counts={};DL.msg="";dlPaint();}
       updateCacheInfo();
       toast(t("cacheCleared"));
     })();
@@ -6257,6 +6352,7 @@ function setSummaries(){
       +" · "+sizeLabel(READER.arSize),
     reading:reading.join(" · "),
     qari:qariShort+" · "+speedLabel(curSpeed()),
+    download:dlSummary(),
     cache:"",
     about:meaningSourceName()+" · Quran.com"
   };
@@ -6274,7 +6370,8 @@ const SET_ICONS={
   font:'<span aria-hidden="true">Aa</span>',
   reading:ICO.book,
   qari:ICO.spk,
-  cache:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7.5 10 4.5 4.5L16.5 10"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>',
+  download:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7.5 10 4.5 4.5L16.5 10"/><path d="M4 17v2.5A1.5 1.5 0 0 0 5.5 21h13A1.5 1.5 0 0 0 20 19.5V17"/></svg>',
+  cache:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>',
   about:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".4" fill="currentColor"/></svg>'};
 function setGroupHTML(id,title,summary,body){
   const open=openSetGroup===id;
@@ -6289,6 +6386,202 @@ function setGroupHTML(id,title,summary,body){
       <span class="set-chev" aria-hidden="true">${ICO.chevD}</span></button></h2>
     <div class="set-body" id="set-body-${id}"><div class="set-body-inner">${body}</div></div>
   </section>`;
+}
+/* ---- সব সূরা ডাউনলোড (settings): pick any qari, one tap saves the
+   whole tilawat (all 114 surahs, ayah by ayah — the same files the
+   reader plays) into the same audio cache the tap-to-save clips use,
+   so afterwards every ayah plays offline. Already-saved ayahs are
+   skipped, so stopping midway and starting again only fetches the
+   rest. The listening qari is not changed by picking one here.
+   cdn.islamic.network sends no CORS headers, so files are fetched
+   no-cors and stored as opaque copies, exactly like the service
+   worker saves a tapped ayah. ---- */
+const DL_TOTAL=6236;
+const DL={sel:null,running:false,cancel:false,fatal:false,done:0,failed:0,
+  surahNum:0,surahName:"",msg:"",counts:{},scanning:false,lastPaint:0};
+const dlPrefix=id=>"https://cdn.islamic.network/quran/audio/128/"+id+"/";
+function dlQari(){return QARIS.find(q=>q[0]===DL.sel)||curQari;}
+function dlCount(id){return DL.counts[id]||0;}
+function dlSummary(){
+  if(DL.running)return t("dlDownloading")+" · "+bn(Math.round(DL.done/DL_TOTAL*100))+"%";
+  const full=QARIS.find(q=>dlCount(q[0])>=DL_TOTAL);
+  if(full)return (LANG==="en"?full[2]:full[1]).split(" ").pop()+" · "+bn(114)+"/"+bn(114)+" ✓";
+  const part=QARIS.map(q=>dlCount(q[0])).sort((a,b)=>b-a)[0]||0;
+  if(part)return t("dlPartial")+" · "+bn(part)+"/"+bn(DL_TOTAL);
+  return t("dlSummaryNone");
+}
+function dlStatusText(id){
+  const n=dlCount(id);
+  if(n>=DL_TOTAL)return t("dlAllDone");
+  if(n)return t("dlPartial")+": "+bn(n)+"/"+bn(DL_TOTAL)+" "+t("dlAyahWord");
+  return "";
+}
+/* Paint the download block from DL state (it survives settings
+   re-renders while a download runs in the background). */
+function dlPaint(){
+  const q=dlQari(),n=dlCount(q[0]);
+  $$("#settings-body [data-dl-status]").forEach(el=>{
+    el.textContent=dlStatusText(el.dataset.dlStatus);
+    el.hidden=!el.textContent;});
+  const sum=document.querySelector('[data-set-summary="download"]');
+  if(sum)sum.textContent=dlSummary();
+  const prog=$("#dl-progress"),fill=$("#dl-bar-fill"),txt=$("#dl-text"),
+    msg=$("#dl-msg"),start=$("#dl-start"),cancel=$("#dl-cancel"),del=$("#dl-delete");
+  if(!start)return;
+  const pct=Math.min(100,Math.round((DL.running?DL.done:n)/DL_TOTAL*100));
+  if(prog)prog.hidden=!(DL.running||n>0);
+  if(fill)fill.style.width=pct+"%";
+  if(prog)prog.setAttribute("aria-valuenow",String(pct));
+  if(txt)txt.textContent=DL.running
+    ?DL.surahName+" ("+bn(DL.surahNum)+"/"+bn(114)+") · "
+      +bn(DL.done)+"/"+bn(DL_TOTAL)+" "+t("dlAyahWord")+" · "+bn(pct)+"%"
+      +(DL.failed?" · "+bn(DL.failed)+" "+t("dlFailedWord"):"")
+    :(n?bn(n)+"/"+bn(DL_TOTAL)+" "+t("dlAyahWord")+" · "+bn(pct)+"%":"");
+  if(msg){msg.textContent=DL.msg;msg.hidden=!DL.msg;}
+  start.hidden=DL.running;
+  start.disabled=n>=DL_TOTAL;
+  start.textContent=n>=DL_TOTAL?t("dlAllDone"):n?t("dlResume"):t("dlBtn");
+  if(cancel)cancel.hidden=!DL.running;
+  if(del)del.hidden=DL.running||!n;
+}
+function dlPaintSoon(){
+  const now=Date.now();
+  if(now-DL.lastPaint<250)return;
+  DL.lastPaint=now;dlPaint();
+}
+/* Count saved ayahs per qari from the cache keys (no blob reads). */
+const NATIVE_DL=!!(window.AndroidBridge&&AndroidBridge.downloadAudio);
+window.__nativeDlCallbacks={};
+let __nativeDlSeq=0;
+window.__nativeDlDone=(id,ok)=>{
+  const cb=window.__nativeDlCallbacks[id];
+  if(cb){delete window.__nativeDlCallbacks[id];cb(!!ok);}
+};
+function nativeDownload(url){
+  return new Promise(res=>{
+    const id=++__nativeDlSeq;
+    window.__nativeDlCallbacks[id]=res;
+    try{AndroidBridge.downloadAudio(url,id);}
+    catch(e){delete window.__nativeDlCallbacks[id];res(false);}
+  });
+}
+async function dlRefreshCounts(){
+  if(NATIVE_DL){
+    if(!DL.running){
+      try{
+        const counts={};
+        for(const q of QARIS)counts[q[0]]=AndroidBridge.countCached(dlPrefix(q[0]),DL_TOTAL);
+        DL.counts=counts;
+      }catch(e){}
+    }
+    dlPaint();return;
+  }
+  if(DL.running||DL.scanning||!("caches" in window)){dlPaint();return;}
+  DL.scanning=true;
+  try{
+    const cache=await caches.open(AUDIO_CACHE);
+    const counts={};
+    for(const req of await cache.keys()){
+      for(const q of QARIS)
+        if(req.url.startsWith(dlPrefix(q[0]))){counts[q[0]]=(counts[q[0]]||0)+1;break;}
+    }
+    DL.counts=counts;
+  }catch(e){}
+  DL.scanning=false;
+  dlPaint();
+}
+async function dlFetchOne(cache,url){
+  if(NATIVE_DL){
+    for(let attempt=0;attempt<2;attempt++){
+      if(await nativeDownload(url))return "ok";
+    }
+    return "fail";
+  }
+  for(let attempt=0;attempt<2;attempt++){
+    try{
+      const resp=await fetch(url,{mode:"no-cors",credentials:"omit"});
+      await cache.put(url,resp);
+      return "ok";
+    }catch(e){
+      if(e&&e.name==="QuotaExceededError")return "quota";
+      if(attempt===1)return "fail";
+    }
+  }
+  return "fail";
+}
+async function dlStart(){
+  if(DL.running)return;
+  const q=dlQari();DL.sel=q[0];
+  if(!NATIVE_DL&&!("caches" in window)){DL.msg=t("dlNoCache");dlPaint();return;}
+  if(!navigator.onLine){DL.msg=t("dlOffline");dlPaint();return;}
+  DL.running=true;DL.cancel=false;DL.fatal=false;DL.failed=0;DL.msg="";
+  DL.done=dlCount(q[0]);
+  try{if(navigator.storage&&navigator.storage.persist)
+    await navigator.storage.persist();}catch(e){}
+  let wake=null;
+  try{if(navigator.wakeLock)wake=await navigator.wakeLock.request("screen");}catch(e){}
+  renderSettings();
+  try{
+    const prefix=dlPrefix(q[0]);
+    const cache=NATIVE_DL?null:await caches.open(AUDIO_CACHE);
+    const have=new Set(NATIVE_DL
+      ?(AndroidBridge.cachedGlobals(prefix,DL_TOTAL)||"").split(",").filter(Boolean).map(g=>prefix+g+".mp3")
+      :(await cache.keys()).map(r=>r.url));
+    DL.done=0;
+    for(const url of have)if(url.startsWith(prefix))DL.done++;
+    for(const s of ALL_DATA){
+      if(DL.cancel||DL.fatal)break;
+      DL.surahNum=s[0];
+      DL.surahName=LANG==="en"?"Surah "+s[6]:s[1];
+      const missing=[];
+      for(let g=s[5];g<s[5]+s[4];g++)
+        if(!have.has(prefix+g+".mp3"))missing.push(g);
+      let i=0;
+      const worker=async()=>{
+        while(i<missing.length&&!DL.cancel&&!DL.fatal){
+          const url=prefix+missing[i++]+".mp3";
+          const r=await dlFetchOne(cache,url);
+          if(r==="ok"){DL.done++;DL.counts[q[0]]=DL.done;}
+          else if(r==="quota")DL.fatal=true;
+          else DL.failed++;
+          dlPaintSoon();
+        }
+      };
+      await Promise.all([worker(),worker(),worker(),worker()]);
+      dlPaint();
+    }
+  }catch(e){DL.failed++;}
+  DL.running=false;
+  if(wake)try{await wake.release();}catch(e){}
+  if(DL.fatal)DL.msg=t("dlFull");
+  else if(DL.cancel)DL.msg=t("dlStopped");
+  else if(DL.failed)DL.msg=t("dlSomeFail");
+  else{DL.msg=t("dlComplete");toast(t("dlComplete"));}
+  renderSettings();
+  updateCacheInfo();
+}
+async function dlDelete(){
+  if(DL.running)return;
+  const q=dlQari(),prefix=dlPrefix(q[0]);
+  if(NATIVE_DL){
+    try{AndroidBridge.deleteCached(prefix,DL_TOTAL);}catch(e){}
+    DL.counts[q[0]]=0;DL.msg="";
+    renderSettings();
+    updateCacheInfo();
+    toast(t("dlDeleted"));
+    return;
+  }
+  if(!("caches" in window))return;
+  try{
+    const cache=await caches.open(AUDIO_CACHE);
+    const mine=(await cache.keys()).filter(r=>r.url.startsWith(prefix));
+    for(let i=0;i<mine.length;i+=200)
+      await Promise.all(mine.slice(i,i+200).map(r=>cache.delete(r)));
+  }catch(e){}
+  DL.counts[q[0]]=0;DL.msg="";
+  renderSettings();
+  updateCacheInfo();
+  toast(t("dlDeleted"));
 }
 function renderSettings(){
   const el=$("#settings-body");if(!el)return;
@@ -6359,6 +6652,25 @@ function renderSettings(){
       ${segHTML("speed",[["0.5",speedLabel(0.5)],["0.75",speedLabel(0.75)],["1",speedLabel(1)]])}
       <p class="set-hint">${t("speedNote")}</p></div>
   `)}
+  ${setGroupHTML("download",t("setDownload"),sum.download,`
+    <div class="set-label">${t("dlQari")}</div>
+    <div class="radio-list">${QARIS.map(q=>
+      `<button class="radio-row ${q[0]===dlQari()[0]?"sel":""}" data-dl-qari="${q[0]}">
+        <span class="tick">${q[0]===dlQari()[0]?"✓":""}</span>
+        <span>${LANG==="en"?q[2]:q[1]}${q[0]===DEFAULT_QARI?`<small>${LANG==="en"?"Default":"ডিফল্ট"}</small>`:""}
+        <small data-dl-status="${q[0]}" hidden></small></span>
+      </button>`).join("")}</div>
+    <p class="set-note">${t("dlHint")}</p>
+    <div class="dl-progress" id="dl-progress" role="progressbar" aria-label="${t("setDownload")}"
+      aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden>
+      <div class="dl-bar"><span id="dl-bar-fill"></span></div>
+      <p class="dl-text" id="dl-text"></p>
+    </div>
+    <p class="set-note" id="dl-msg" hidden></p>
+    <button class="dl-btn" id="dl-start">${t("dlBtn")}</button>
+    <button class="dl-btn dl-cancel" id="dl-cancel" hidden>${t("dlCancel")}</button>
+    <button class="danger-btn" id="dl-delete" hidden>${t("dlDelete")}</button>
+  `)}
   ${setGroupHTML("cache",t("setCache"),sum.cache,`
     <p class="set-note" id="offline-info"></p>
     <p class="set-note" id="cache-info"></p>
@@ -6406,6 +6718,8 @@ function renderSettings(){
   </section>`;
   updateCacheInfo();
   updateOfflineInfo();
+  dlPaint();
+  dlRefreshCounts();
 }
 function syncSettingsUI(){
   $$("#settings-body .seg[data-set]").forEach(seg=>{
@@ -6480,6 +6794,11 @@ $("#settings-body").addEventListener("click",e=>{
     });
     return;
   }
+  const dq=e.target.closest("[data-dl-qari]");
+  if(dq){if(!DL.running){DL.sel=dq.dataset.dlQari;DL.msg="";renderSettings();}return;}
+  if(e.target.closest("#dl-start")){dlStart();return;}
+  if(e.target.closest("#dl-cancel")){DL.cancel=true;dlPaint();return;}
+  if(e.target.closest("#dl-delete")){dlDelete();return;}
   const q=e.target.closest("[data-qari]");
   if(q){setQari(q.dataset.qari);renderSettings();return;}
   const ms=e.target.closest("[data-meaning-source]");
