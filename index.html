@@ -2606,16 +2606,93 @@ html:has(#view-practice.active),body:has(#view-practice.active){background:#ffff
   .desk-card b{display:block;font-size:1.02rem;line-height:1.4;color:var(--ink)}
   .desk-card small{display:block;color:var(--muted);font-size:.86rem;
     line-height:1.5}
-  /* ভেতরের পেজগুলোও চওড়া জায়গা পাবে, পড়ার লাইন বেশি লম্বা নয় */
-  .focus-wrap{max-width:760px}
-  #view-path .subtabs{max-width:760px}
-  #view-path .app-head,#view-tajweed .app-head{max-width:none}
-  #view-path .first-tip{max-width:760px}
-  [data-panel="charts"] .chart-grid,[data-panel="charts"] .hk-card,
-  [data-panel="charts"] .harakat-tip{max-width:760px}
-  .next-step{max-width:760px}
-  .dua-card,.phrase-card{max-width:860px;margin-inline:auto}
-  #kalimas .dua-card,#daily-duas .dua-card,#kursi-hashr .dua-card{max-width:860px}
+  /* ---- সব ট্যাব/পেজ চওড়া (2027-01-01, মালিকের অভিযোগে) desk-wide-v2 ----
+     আগে শুধু হোম চওড়া হয়েছিল; ভেতরের পেজে 560px cap আর
+     মোবাইলের গ্রিড রয়ে গিয়েছিল। নিচে প্রতিটা view-এর cap
+     তুলে ডেস্কটপ গ্রিড দেওয়া হলো। মোবাইল (<1024) অপরিবর্তিত। */
+  .view{padding-top:30px}
+  #view-dua,#view-kursi,#view-kalima,#view-salat,#view-names{padding-top:22px}
+  .app-head{max-width:none;margin-bottom:18px}
+  .first-tip{max-width:none}
+  .page-head h2{font-size:1.45rem}
+  .sec-title{font-size:1.3rem}
+  .sec-sub,.salat-intro,.tj-intro{max-width:900px}
+  .next-step{max-width:520px;margin:30px auto 6px}
+  .next-step button{width:100%}
+
+  /* অক্ষর: ফোকাস কার্ড বামে, সব অক্ষর+প্র্যাকটিস ডানে পাশাপাশি */
+  #view-path .subtabs{max-width:640px;margin-inline:0}
+  #view-path .first-tip{max-width:none}
+  .focus-wrap{max-width:none;display:grid;align-items:start;
+    grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+    column-gap:26px}
+  .focus-wrap #letter-focus{grid-column:1}
+  .focus-wrap .letter-nav{grid-column:1}
+  .focus-wrap .letters-grid-head{grid-column:2;grid-row:1}
+  .focus-wrap .letter-grid{grid-column:2;grid-row:2;
+    grid-template-columns:repeat(6,1fr);gap:10px;margin-top:10px}
+  .focus-wrap .letter-practice{grid-column:2;grid-row:3;
+    width:auto;max-width:none;margin:22px 0 0;
+    margin-left:0;transform:none}
+  .focus-wrap .next-step{grid-column:1/-1}
+  .lp-opts{grid-template-columns:repeat(4,1fr)}
+  /* হারকাত: চার্ট ৩ কলামে, সব-অক্ষর গ্রিড ৮ কলামে */
+  [data-panel="charts"] .chart-grid{max-width:none;
+    grid-template-columns:repeat(3,1fr);gap:16px}
+  [data-panel="charts"] .hk-card{max-width:none;margin-top:16px}
+  [data-panel="charts"] .harakat-tip{max-width:none}
+  [data-panel="charts"] .hk-grid{grid-template-columns:repeat(8,1fr);gap:10px}
+  [data-panel="charts"] .next-step{max-width:520px}
+
+  /* তাজবীদ: পুরো পেজ চওড়া, নিয়ম ২ কলামে, ওয়াকফ ৩ কলামে */
+  #view-tajweed{max-width:none;margin:0}
+  #view-tajweed .waqf-list{grid-template-columns:repeat(3,1fr);gap:10px}
+  #view-tajweed .sign-table{grid-template-columns:repeat(3,1fr);gap:10px}
+  #view-tajweed .mini-signs{grid-template-columns:repeat(6,1fr);gap:10px}
+  #rule-list{display:grid;grid-template-columns:1fr 1fr;gap:14px;
+    align-items:start}
+  #rule-list .rule{margin-bottom:0;min-width:0}
+  #rule-list .extra-head,#rule-list .rule-empty{grid-column:1/-1}
+
+  /* সূরা তালিকা: ৩ কলাম গ্রিড; রিডার পুরো চওড়া */
+  .surah-seg{max-width:640px}
+  #surah-search{max-width:640px}
+  .surah-list{display:grid;grid-template-columns:repeat(3,1fr);
+    gap:0 18px;padding:6px 8px}
+  .surah-row{border-top:1px solid var(--line);border-radius:12px;
+    min-width:0}
+  .surah-row:nth-child(-n+3){border-top:none}
+  .surah-row:hover{background:var(--teal-soft)}
+  .mushaf{padding:26px 34px 14px;border-radius:20px}
+  .ayah{padding:18px 4px 16px}
+  .surah-nav{max-width:none}
+
+  /* দুআ/কালিমা/আয়াতুল কুরসী/সালাত: কার্ড দুই কলামে */
+  #daily-duas,#protection-duas,#kalimas,#kursi-hashr,#salat-steps{
+    display:grid;grid-template-columns:1fr 1fr;gap:16px;
+    align-items:start}
+  #daily-duas .dua-card,#protection-duas .dua-card,#kalimas .dua-card,
+  #kursi-hashr .dua-card,#salat-steps .dua-card{
+    max-width:none;margin:0;min-width:0}
+  .salat-end{margin-top:16px}
+
+  /* ৯৯ নাম: ৭ কলাম */
+  .names-grid{grid-template-columns:repeat(7,1fr);gap:12px}
+
+  /* প্র্যাকটিস: শব্দ ৬ কলামে, কুইজ মাঝখানে চওড়া */
+  #view-practice .pr-grid{grid-template-columns:repeat(6,1fr);gap:12px}
+  #view-practice .pr-modes{max-width:640px}
+  #view-practice .pr-quiz-card{max-width:860px;margin:16px auto 0;
+    padding:30px 34px}
+  #view-practice .pr-opts{grid-template-columns:repeat(4,1fr)}
+  #view-practice .pr-source{max-width:900px}
+
+  /* সেটিংস: হিরো পুরো চওড়া, গ্রুপ দুই কলামে */
+  #view-settings{max-width:none;margin:0}
+  #settings-body{display:grid;grid-template-columns:1fr 1fr;gap:14px;
+    align-items:start}
+  #settings-body .set-hero,#settings-body .set-dev{grid-column:1/-1}
+  #settings-body .set-group{margin-bottom:0;min-width:0}
 }
 @media(prefers-reduced-motion:reduce){
   .desk-step,.desk-card{transition:none}}
