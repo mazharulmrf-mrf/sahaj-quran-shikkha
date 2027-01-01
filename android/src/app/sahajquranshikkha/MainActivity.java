@@ -321,6 +321,10 @@ public class MainActivity extends Activity {
         }
         String lower = url.toLowerCase();
         String path = lower.split("\\?")[0];
+        if (path.endsWith(".mp4")) {
+            // kalima 6 recording (archive.org) - cached like the mp3s
+            return lower.contains("archive.org");
+        }
         if (path.endsWith(".mp3")) {
             return lower.contains("audio.qurancdn.com")
                     || lower.contains("cdn.islamic.network")
@@ -341,6 +345,7 @@ public class MainActivity extends Activity {
     private String mimeFor(String url) {
         String path = url.toLowerCase().split("\\?")[0];
         if (path.endsWith(".mp3")) return "audio/mpeg";
+        if (path.endsWith(".mp4")) return "audio/mp4";
         if (path.endsWith(".woff2")) return "font/woff2";
         if (url.contains("fonts.googleapis.com")) return "text/css";
         return "application/octet-stream";

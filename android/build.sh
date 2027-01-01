@@ -7,6 +7,7 @@ OUT=build
 rm -rf "$OUT" assets res/mipmap-*
 mkdir -p "$OUT/res" "$OUT/gen" "$OUT/classes" "$OUT/dex" assets
 cp ../index.html assets/index.html
+python3 patch_native_download.py assets/index.html
 for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
   mkdir -p "res/mipmap-$d"
   base64 -d ic_launcher.png.b64 > "res/mipmap-$d/ic_launcher.png"
