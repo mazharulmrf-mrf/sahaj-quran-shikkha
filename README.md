@@ -58,4 +58,4 @@
 
 ## ডেভেলপার
 
-Md. Mazharul Islam Maruf — [mazharul.cv](https://mazharul.cv)
+Md. Mazharul Islam Maruf — [mazharul.is-a.dev](https://mazharul.is-a.dev)
