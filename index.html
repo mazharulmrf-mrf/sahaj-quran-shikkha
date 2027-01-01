@@ -1658,7 +1658,7 @@ html:has(#view-path.active),body:has(#view-path.active){background:#ffffff}
   border-radius:22px;padding:0;overflow:hidden;box-shadow:0 8px 20px rgba(7,60,38,.10)}
 /* পুরো বক্সটাই হালকা মিন্ট অ্যাকসেন্ট — ডিপ গ্রিন প্যানেল নেই;
    আরবি অক্ষরটাই গাঢ় সবুজে সবচেয়ে বেশি হাইলাইট */
-.letter-hero{display:flex;align-items:stretch;min-height:178px;
+.letter-hero{display:flex;align-items:stretch;min-height:190px;
   background:#e3f2e9;color:var(--h-ink);position:relative;
   border-bottom:1px solid #d5e7dc}
 :root[data-theme="dark"] .letter-hero{background:#1a3d2f;border-bottom-color:#2a5240}
@@ -1668,7 +1668,7 @@ html:has(#view-path.active),body:has(#view-path.active){background:#ffffff}
    হাইলাইট বোঝা যেত না); ডার্কে হালকা প্যানেলে একই সাদা অক্ষর।
    অক্ষরে ট্যাপ করলেও নাম শোনা যায় */
 .letter-glyph-btn{flex:0 0 50%;display:grid;place-items:center;
-  color:#ffffff;padding:6px 2px;margin:12px 2px 12px 12px;min-height:140px;
+  color:#ffffff;padding:6px 2px;margin:12px 2px 12px 12px;min-height:152px;
   border:1.5px solid #ffffff;border-radius:18px;background:#016652;
   box-shadow:0 0 0 1px #b9d4c0,0 8px 18px rgba(1,102,82,.28);
   transition:background .2s}
@@ -1679,8 +1679,12 @@ html:has(#view-path.active),body:has(#view-path.active){background:#ffffff}
 :root[data-theme="dark"] .letter-glyph-btn:active{background:rgba(255,255,255,.10)}
 .letter-glyph-btn:focus-visible{outline-offset:-3px}
 .letter-glyph-btn.speaking{outline:3px solid rgba(241,197,89,.85);outline-offset:-3px}
-.letter-glyph-btn .glyph-big{font-size:clamp(5.8rem,25vw,7.6rem);font-weight:700;
-  line-height:1.15;display:block;
+/* জীম/হা/খা/আইন/গাইন/মীমের নিচের লেজ বক্সের বাইরে বেরিয়ে যেত —
+   আরবি ফন্টে অক্ষর বেসলাইনের অনেক নিচে নামে, উপরে ফাঁকা থাকে।
+   তাই অক্ষর সামান্য ছোট করে একটু উপরে তোলা, বক্সও একটু লম্বা:
+   লেজওয়ালা অক্ষর পুরোটা ভেতরে, আলিফ/ত্ব-র মাথাও কাটে না */
+.letter-glyph-btn .glyph-big{font-size:clamp(4.9rem,23vw,7rem);font-weight:700;
+  line-height:1.25;display:block;transform:translateY(-.13em);
   /* সাদা অক্ষরের গায়ে হালকা সাদা আউটলাইন — কিনারা আরও স্পষ্ট */
   -webkit-text-stroke:1px #ffffff}
 /* নাম বাজলে অক্ষরটা সোনালি হয়ে ঝলকায় — সবুজ প্যানেলের উপর
@@ -1800,8 +1804,8 @@ html:has(#view-path.active),body:has(#view-path.active){background:#ffffff}
   [data-panel="letters"] .letter-grid{grid-template-columns:repeat(5,1fr);gap:8px}
   [data-panel="letters"] .letter{min-height:72px;border-radius:15px}
   [data-panel="letters"] .letter .glyph{font-size:1.75rem}
-  .letter-hero{min-height:164px}
-  .letter-glyph-btn{min-height:140px}
+  .letter-hero{min-height:176px}
+  .letter-glyph-btn{min-height:148px}
   .letter-hero-info{padding:14px}}
 /* প্র্যাকটিস */
 [data-panel="letters"] .letter-practice{margin-top:28px}
