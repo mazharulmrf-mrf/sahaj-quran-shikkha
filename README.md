@@ -4,13 +4,13 @@
 
 🌐 **ওয়েবসাইট:** [sahaj-quran-shikkha.vercel.app](https://sahaj-quran-shikkha.vercel.app)
 
-![কভার](images/00-cover.png)
+![কভার](images/00-cover.svg)
 
 ## কোন সিকোয়েন্সে শিখবেন
 
 অক্ষর → হারকাত → তাজবীদ → শব্দ প্র্যাকটিস → ছোট সূরা → পুরো কুরআন
 
-![শেখার ধাপ](images/01-sequence.png)
+![শেখার ধাপ](images/01-sequence.svg)
 
 ## যা যা আছে
 
@@ -29,19 +29,19 @@
 
 | হোম | অক্ষর | হারকাত |
 |---|---|---|
-| ![হোম](images/02-home.png) | ![অক্ষর](images/03-letter.png) | ![হারকাত](images/04-harakat.png) |
+| ![হোম](images/02-home.svg) | ![অক্ষর](images/03-letter.svg) | ![হারকাত](images/04-harakat.svg) |
 
 | তাজবীদ | শব্দ প্র্যাকটিস | সূরা |
 |---|---|---|
-| ![তাজবীদ](images/05-tajweed.png) | ![প্র্যাকটিস](images/06-practice.png) | ![সূরা](images/07-surah.png) |
+| ![তাজবীদ](images/05-tajweed.svg) | ![প্র্যাকটিস](images/06-practice.svg) | ![সূরা](images/07-surah.svg) |
 
 | নামাজ | দুআ | কালিমা |
 |---|---|---|
-| ![নামাজ](images/08-namaz.png) | ![দুআ](images/09-dua.png) | ![কালিমা](images/10-kalima.png) |
+| ![নামাজ](images/08-namaz.svg) | ![দুআ](images/09-dua.svg) | ![কালিমা](images/10-kalima.svg) |
 
 | আয়াতুল কুরসী | ৯৯ নাম | শুধু আরবি |
 |---|---|---|
-| ![আয়াতুল কুরসী](images/11-ayatulkursi.png) | ![৯৯ নাম](images/12-99names.png) | ![শুধু আরবি](images/13-arabic-only.png) |
+| ![আয়াতুল কুরসী](images/11-ayatulkursi.svg) | ![৯৯ নাম](images/12-99names.svg) | ![শুধু আরবি](images/13-arabic-only.svg) |
 
 ## চালানো
 
