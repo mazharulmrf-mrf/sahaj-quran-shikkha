@@ -2623,17 +2623,17 @@ html:has(#view-practice.active),body:has(#view-practice.active){background:#ffff
   /* অক্ষর: ফোকাস কার্ড বামে, সব অক্ষর+প্র্যাকটিস ডানে পাশাপাশি */
   #view-path .subtabs{max-width:640px;margin-inline:0}
   #view-path .first-tip{max-width:none}
+  /* দুই আসল কলাম: বামে একটা অক্ষর+ন্যাভ, ডানে সব অক্ষর+প্র্যাকটিস —
+     পাশের ফাঁকা জায়গা সব অক্ষরেই ভরে যাবে (মালিক, 2027-01-01) */
   .focus-wrap{max-width:none;display:grid;align-items:start;
     grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
     column-gap:26px}
-  .focus-wrap #letter-focus{grid-column:1}
-  .focus-wrap .letter-nav{grid-column:1}
-  .focus-wrap .letters-grid-head{grid-column:2;grid-row:1}
-  .focus-wrap .letter-grid{grid-column:2;grid-row:2;
-    grid-template-columns:repeat(6,1fr);gap:10px;margin-top:10px}
-  .focus-wrap .letter-practice{grid-column:2;grid-row:3;
-    width:auto;max-width:none;margin:22px 0 0;
-    margin-left:0;transform:none}
+  .letters-left,.letters-right{min-width:0}
+  .letters-left{position:sticky;top:24px}
+  .focus-wrap .letter-grid{grid-template-columns:repeat(6,1fr);
+    gap:10px;margin-top:10px}
+  .focus-wrap .letter-practice{width:auto;max-width:none;
+    margin:22px 0 0;margin-left:0;transform:none}
   .focus-wrap .next-step{grid-column:1/-1}
   .lp-opts{grid-template-columns:repeat(4,1fr)}
   /* হারকাত: চার্ট ৩ কলামে, সব-অক্ষর গ্রিড ৮ কলামে */
@@ -2811,6 +2811,7 @@ html:has(#view-practice.active),body:has(#view-practice.active){background:#ffff
       <button type="button" data-tip-ok>বুঝেছি</button>
     </div>
     <div class="focus-wrap">
+      <div class="letters-left">
         <div id="letter-focus"></div>
         <div class="letter-nav">
           <button id="letter-prev" data-i18n="prevLetter">← আগের</button>
@@ -2820,6 +2821,8 @@ html:has(#view-practice.active),body:has(#view-practice.active){background:#ffff
           </span>
           <button id="letter-next" data-i18n="nextLetter">পরের →</button>
         </div>
+      </div>
+      <div class="letters-right">
         <div class="letters-grid-head">
           <div>
             <h3>সব অক্ষর</h3>
@@ -2846,6 +2849,7 @@ html:has(#view-practice.active),body:has(#view-practice.active){background:#ffff
             </div>
           </div>
         </section>
+      </div>
         <div class="next-step">
           <button data-go="path:charts:1" data-i18n-html="nextCharts">পরের ধাপ: হারকাত →</button>
         </div>
